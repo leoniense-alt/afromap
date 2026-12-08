@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vos préférences e-mail · AfroMap</title>
+<meta name="description" content="Choisissez les e-mails que vous souhaitez recevoir de la part d’AfroMap.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#5E2A8C">
+<link rel="icon" href="/assets/img/afromap-icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261122f">
+<link rel="preload" href="/fonts/bricolage-grotesque-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261205b">
+<style>
+  .pref-carte{background:var(--carte);border:1px solid var(--ligne);border-radius:var(--r);padding:26px 28px;margin:22px 0;box-shadow:var(--ombre)}
+  .pref-liste{list-style:none;padding:0!important;margin:0}
+  .pref-liste li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--ligne)}
+  .pref-liste li:last-child{border-bottom:0}
+  .pref-liste input{width:22px;height:22px;margin-top:3px;accent-color:#5E2A8C;flex:0 0 auto}
+  .pref-liste label{cursor:pointer}
+  .pref-liste b{display:block;color:var(--encre)}
+  .pref-liste span{display:block;color:var(--muted);font-size:.95rem;margin-top:2px}
+  .pref-liste .inactif{opacity:.6}
+  .pref-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .pref-message{margin-top:18px;padding:14px 18px;border-radius:14px;background:#F3EAF0;color:var(--encre)}
+  .pref-message[data-type="ok"]{background:#EAF5EE}
+  .pref-message[data-type="erreur"]{background:#FBEAEA}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="top"><div class="wrap"><nav class="nav" aria-label="Navigation principale">
+<a class="brand" href="/" aria-label="AfroMap, accueil"><img src="/afromap-logo-horizontal.svg" alt="" width="183" height="28"></a>
+<ul><li><a href="/">Le guide</a></li><li><a href="/notre-methode-de-selection/">Notre méthode</a></li><li><a href="/commercants/">Commerçants</a></li></ul>
+<a class="btn" href="https://tally.so/r/peBl7B" target="_blank" rel="noopener" data-form="peBl7B" data-place="menu">Me préinscrire</a>
+<details class="menu"><summary>Menu</summary><div class="menu-panel"><ul><li><a href="/">Le guide</a></li><li><a href="/notre-methode-de-selection/">Notre méthode</a></li><li><a href="/commercants/">Commerçants</a></li></ul><a class="btn" href="https://tally.so/r/peBl7B" target="_blank" rel="noopener" data-form="peBl7B" data-place="menu-mobile">Me préinscrire</a></div></details>
+</nav></div></header>
+<main id="contenu">
+
+<section class="sec"><div class="wrap prose">
+<span class="eyebrow">Vos e-mails</span>
+<h1>Vos préférences e-mail</h1>
+<p>Vous choisissez les messages que vous recevez d’AfroMap. Décochez ceux que vous ne souhaitez plus recevoir, puis enregistrez : votre choix est pris en compte immédiatement.</p>
+
+<div id="pref-chargement" class="pref-message" role="status">Chargement de vos préférences…</div>
+
+<form id="pref-form" class="pref-carte" hidden>
+  <ul class="pref-liste" id="pref-liste"></ul>
+  <div class="pref-actions">
+    <button class="btn" type="submit">Enregistrer mes choix</button>
+    <button class="btn btn-ghost" type="button" id="pref-tout">Ne plus rien recevoir</button>
+  </div>
+  <div id="pref-resultat" class="pref-message" role="status" hidden></div>
+</form>
+
+<div id="pref-erreur" class="pref-message" data-type="erreur" role="alert" hidden></div>
+
+<h2>Bon à savoir</h2>
+<ul>
+<li>Cette page ne concerne que les messages liés au lien que vous avez suivi. Si vous recevez aussi des e-mails d’AfroMap à un autre titre (par exemple pour votre commerce), chacun comporte son propre lien.</li>
+<li>Pour recevoir de nouveau un message que vous avez arrêté, il vous suffit de vous réinscrire depuis le site ou d’écrire à <a href="mailto:contact@afromap.fr">contact@afromap.fr</a>.</li>
+<li>Pour demander la suppression de vos données, écrivez à <a href="mailto:contact@afromap.fr">contact@afromap.fr</a>. Plus d’informations dans notre <a href="/confidentialite/">politique de confidentialité</a>.</li>
+</ul>
+</div></section>
+
+<script>
+(function () {
+  // Projet de TEST (afromap-test). À remplacer par l'adresse de production à la bascule autorisée.
+  var FONCTION = "https://isuajyegtbnxmfhslzga.supabase.co/functions/v1/preferences";
+  var LIBELLES = {
+    information_lancement: ["L’ouverture d’AfroMap", "Les e-mails qui vous annoncent l’ouverture d’AfroMap dans les catégories et les zones qui vous intéressent."],
+    newsletter: ["Les nouveautés d’AfroMap", "Les nouveautés d’AfroMap puis, dès l’ouverture, « l’adresse AfroMap de la semaine »."],
+    participation_tests: ["Les premiers tests d’AfroMap", "Les invitations à découvrir AfroMap avant son ouverture et à donner votre avis."],
+    contact_candidature: ["Les messages d’AfroMap à votre commerce", "Les informations sur votre préinscription, le programme des commerçants fondateurs et les offres professionnelles d’AfroMap."]
+  };
+  // Un nouveau lien ouvert dans le même onglet (seul le « # » change) recharge la page : jamais de mélange de profils.
+  window.addEventListener("hashchange", function () { location.reload(); });
+  var params = new URLSearchParams(location.hash.slice(1));
+  var jeton = params.get("j") || "";
+  var p = params.get("p"); var profil = (p === "c" || p === "commercant") ? "commercant" : "utilisateur";
+  // Le code reste dans la page : on l'efface de la barre d'adresse.
+  if (history.replaceState) history.replaceState(null, "", location.pathname);
+
+  var $ = function (id) { return document.getElementById(id); };
+  function erreur(texte) { $("pref-chargement").hidden = true; $("pref-form").hidden = true; $("pref-erreur").textContent = texte; $("pref-erreur").hidden = false; }
+  function appel(corps) {
+    corps.jeton = jeton; corps.profil = profil;
+    return fetch(FONCTION, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(corps) })
+      .then(function (r) { if (!r.ok) throw new Error(); return r.json(); });
+  }
+  function afficher(categories) {
+    var ul = $("pref-liste"); ul.textContent = "";
+    var actives = 0;
+    Object.keys(LIBELLES).forEach(function (cle) {
+      if (!(cle in categories)) return;
+      var actif = categories[cle] === true;
+      if (actif) actives++;
+      var li = document.createElement("li");
+      if (!actif) li.className = "inactif";
+      var id = "pref-" + cle;
+      var input = document.createElement("input");
+      input.type = "checkbox"; input.id = id; input.name = cle; input.checked = actif; input.disabled = !actif;
+      var label = document.createElement("label"); label.htmlFor = id;
+      var b = document.createElement("b"); b.textContent = LIBELLES[cle][0];
+      var s = document.createElement("span"); s.textContent = actif ? LIBELLES[cle][1] : "Vous ne recevez pas ces messages.";
+      label.appendChild(b); label.appendChild(s); li.appendChild(input); li.appendChild(label); ul.appendChild(li);
+    });
+    $("pref-chargement").hidden = true;
+    if (!ul.children.length) { erreur("Aucun message d’AfroMap n’est associé à ce lien."); return; }
+    $("pref-form").hidden = false;
+    $("pref-tout").hidden = actives === 0;
+    $("pref-form").querySelector("[type=submit]").hidden = actives === 0;
+  }
+  function enregistrer(finalites) {
+    var res = $("pref-resultat");
+    if (!finalites.length) { res.dataset.type = ""; res.textContent = "Aucun changement : décochez les messages que vous ne souhaitez plus recevoir."; res.hidden = false; return; }
+    res.dataset.type = ""; res.textContent = "Enregistrement…"; res.hidden = false;
+    appel({ action: "retirer", finalites: finalites }).then(function (d) {
+      if (!d || d.trouve !== true || d.erreur) throw new Error();
+      afficher(d.categories || {});
+      res.dataset.type = "ok"; res.textContent = "C’est enregistré. Vous ne recevrez plus les messages que vous avez arrêtés."; res.hidden = false;
+    }).catch(function () { res.dataset.type = "erreur"; res.textContent = "L’enregistrement n’a pas abouti. Réessayez dans un instant ou écrivez à contact@afromap.fr."; res.hidden = false; });
+  }
+
+  if (!/^[0-9a-f]{32}$/.test(jeton)) { erreur("Ce lien est incomplet. Utilisez le lien « Gérer mes e-mails » présent en bas de nos messages, ou écrivez à contact@afromap.fr."); return; }
+  appel({ action: "lire" }).then(function (d) {
+    if (!d || d.trouve !== true) { erreur("Ce lien n’est plus valable. Écrivez à contact@afromap.fr et nous traiterons votre demande."); return; }
+    afficher(d.categories || {});
+  }).catch(function () { erreur("Vos préférences ne peuvent pas être chargées pour le moment. Réessayez dans un instant ou écrivez à contact@afromap.fr."); });
+
+  $("pref-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var arretes = Array.prototype.filter.call(this.querySelectorAll("input[type=checkbox]"), function (i) { return !i.disabled && !i.checked; }).map(function (i) { return i.name; });
+    enregistrer(arretes);
+  });
+  $("pref-tout").addEventListener("click", function () { enregistrer(["toutes"]); });
+})();
+</script>
+</main>
+<footer class="foot">
+  <div class="thread end" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <img src="/assets/img/afromap-logo-fond-sombre.svg" alt="AfroMap" class="foot-logo" width="166" height="126">
+        <p class="foot-sign">Les bonnes adresses, choisies avec exigence.</p>
+        <p>Ouverture prévue début 2027, à Paris et en Île-de-France.</p>
+      </div>
+      <div>
+        <h3>AfroMap</h3>
+        <ul>
+          <li><a href="/">Le guide</a></li>
+          <li><a href="/notre-methode-de-selection/">Notre méthode de sélection</a></li>
+          <li><a href="/commercants/">Espace commerçants</a></li>
+          <li><a href="https://tally.so/r/DqdlJZ" target="_blank" rel="noopener" data-form="DqdlJZ" data-place="pied-de-page">Recommander une adresse</a></li>
+          <li><a href="mailto:contact@afromap.fr">contact@afromap.fr</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Nous suivre</h3>
+        <ul><li><a href="https://www.instagram.com/afromap_app/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.tiktok.com/@afromap_app" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.facebook.com/profile.php?id=61595257712928" target="_blank" rel="noopener">Facebook</a></li><li><a href="https://www.linkedin.com/company/afromap-fr/" target="_blank" rel="noopener">LinkedIn</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 AfroMap · Léonie NSEFOUMOU EI</span>
+      <span><a href="/mentions-legales/">Mentions légales</a> · <a href="/confidentialite/">Confidentialité</a> · <a href="/referencement-et-classement/">Référencement et classement</a> · <a href="/conditions-utilisation/">Conditions d’utilisation</a> · <a href="/conditions-commercants/">Conditions commerçants</a> · <button class="linklike" type="button" data-ck-manage>Gérer les cookies</button></span>
+    </div>
+  </div>
+</footer>
+<div class="fmodal" id="fmodal" hidden role="dialog" aria-modal="true" aria-label="Formulaire AfroMap">
+  <div class="fmodal-box">
+    <button class="fmodal-close" type="button" aria-label="Fermer le formulaire">×</button>
+    <iframe title="Formulaire AfroMap" loading="lazy"></iframe>
+    <p class="fmodal-alt">Le formulaire ne s’affiche pas ? <a href="#" target="_blank" rel="noopener">Ouvrir dans un nouvel onglet</a>.</p>
+  </div>
+</div>
+<div class="ck" id="ck" role="dialog" aria-labelledby="ck-t" aria-describedby="ck-d" hidden>
+  <h2 id="ck-t">Mesure d’audience</h2>
+  <p id="ck-d">Avec votre accord, nous utilisons Google Analytics pour savoir combien de personnes visitent le site et d’où elles viennent. Aucun cookie publicitaire. <a href="/confidentialite/">En savoir plus</a></p>
+  <div class="ck-btns"><button class="btn" id="ck-no" type="button">Refuser</button><button class="btn" id="ck-yes" type="button">Accepter</button></div>
+</div>
+<script src="/site.js?v=20261205b" defer></script>
+</body>
+</html>

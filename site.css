@@ -125,6 +125,7 @@ p{margin:0 0 1em}
 .mini-form .btn{width:100%}
 .mini-form .err{color:#8A1240;font-size:.88rem;min-height:1.2em;margin:0}
 @media (max-width:460px){.mini-form .row{grid-template-columns:1fr}}
+.cta-form{margin:0}.cta-form .btn{width:100%;text-align:center}
 
 /* ---------- Grilles et cartes ---------- */
 .grid{display:grid;gap:20px}

@@ -65,11 +65,10 @@ var afromapSource=(function(){
   var m=document.getElementById('fmodal'); if(!m) return;
   var fr=m.querySelector('iframe'), alt=m.querySelector('.fmodal-alt a'), last=null;
 
-  function open(id, extra, origin){
+  function open(id, origin){
     var q=new URLSearchParams(), p=new URLSearchParams();
     Object.keys(afromapSource).forEach(function(k){ q.set(k,afromapSource[k]); });
     if(origin) q.set('source',origin);
-    if(extra){ Object.keys(extra).forEach(function(k){ if(extra[k]) q.set(k,extra[k]); }); }
     p=new URLSearchParams(q.toString()); /* lien de secours (nouvel onglet) : mêmes informations */
     q.set('alignLeft','1'); q.set('transparentBackground','1');
     fr.src='https://tally.so/embed/'+id+'?'+q.toString();
@@ -88,26 +87,17 @@ var afromapSource=(function(){
       if(a.dataset.place) q.set('source',a.dataset.place);
       a.href='https://tally.so/r/'+a.dataset.form+(q.toString()?'?'+q.toString():''); return;
     }
-    e.preventDefault(); last=a.closest('.menu')?document.querySelector('.menu summary'):a; open(a.dataset.form,null,a.dataset.place);
+    e.preventDefault(); last=a.closest('.menu')?document.querySelector('.menu summary'):a; open(a.dataset.form,a.dataset.place);
   });
   m.addEventListener('click',function(e){ if(e.target===m||e.target.closest('.fmodal-close')) close(); });
   document.addEventListener('keydown',function(e){ if(!m.hidden&&e.key==='Escape') close(); });
 
-  /* Pré-inscription : le prénom et l'e-mail saisis sur la page sont transmis au formulaire */
-  document.querySelectorAll('form[data-preform]').forEach(function(f){
-    f.addEventListener('submit',function(e){
-      e.preventDefault();
-      var prenom=f.querySelector('[name=prenom]').value.trim(), email=f.querySelector('[name=email]').value.trim(), err=f.querySelector('.err');
-      if(!prenom){ err.textContent='Indiquez votre prénom.'; f.querySelector('[name=prenom]').focus(); return; }
-      if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ err.textContent='Vérifiez votre adresse e-mail.'; f.querySelector('[name=email]').focus(); return; }
-      err.textContent=''; last=f.querySelector('button');
-      open(f.dataset.preform,{prenom:prenom,email:email},f.dataset.place);
-    });
-  });
+  /* D03 (5-12-2026) : aucune donnée personnelle n'est transmise dans l'adresse du formulaire.
+     Le prénom et l'e-mail sont saisis une seule fois, directement dans le formulaire Tally. */
 
   /* Liens directs vers un formulaire (publications) : afromap.fr/#recommander, /#inscription, /commercants/#candidature */
-  var direct={'#recommander':'XxZPBd','#inscription':'rjzMr5','#candidature':'b5bQ42'}[location.hash];
-  if(direct){ open(direct,null,'lien-direct'); try{ history.replaceState(history.state,'',location.pathname+location.search); }catch(e){} }
+  var direct={'#recommander':'DqdlJZ','#inscription':'peBl7B','#candidature':'gbMR74'}[location.hash];
+  if(direct){ open(direct,'lien-direct'); try{ history.replaceState(history.state,'',location.pathname+location.search); }catch(e){} }
 })();
 
 /* Barre d'action mobile : masquée tant que le haut de page (et son formulaire) est visible */
@@ -142,8 +132,9 @@ var afromapSource=(function(){
       ['',';domain='+host,';domain=.'+host].forEach(function(d){ document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'+d; });
     }});
   }
-  document.getElementById('ck-yes').addEventListener('click',function(){ save('granted'); box.hidden=true; loadGA(); });
-  document.getElementById('ck-no').addEventListener('click',function(){ var was=read(); save('denied'); box.hidden=true; clearGA(); if(was==='granted') location.reload(); });
+  /* Retrait sans rechargement (CDC V2.1 §10.6) : l'indicateur officiel « ga-disable » arrête tout nouvel envoi de Google Analytics dans la page */
+  document.getElementById('ck-yes').addEventListener('click',function(){ save('granted'); box.hidden=true; window['ga-disable-'+GA_ID]=false; loadGA(); });
+  document.getElementById('ck-no').addEventListener('click',function(){ save('denied'); box.hidden=true; window['ga-disable-'+GA_ID]=true; clearGA(); });
   document.querySelectorAll('[data-ck-manage]').forEach(function(b){ b.addEventListener('click',function(e){ e.preventDefault(); box.hidden=false; document.getElementById('ck-yes').focus(); }); });
   var c=read(); if(c==='granted') loadGA(); else if(c!=='denied') box.hidden=false;
 })();
