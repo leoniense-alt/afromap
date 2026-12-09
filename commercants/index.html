@@ -64,10 +64,9 @@
   <div class="wrap story">
     <div><span class="eyebrow">Le constat</span><h2 class="t" id="pb-t">Votre savoir-faire mérite d’être connu au-delà de votre quartier.</h2></div>
     <div class="story-text">
-      <p>Vos clients reviennent pour la qualité de vos produits, votre savoir-faire et votre accueil. Ils parlent de vous à leurs proches, mais votre clientèle reste souvent limitée à votre quartier et à votre réseau.</p>
-      <p>Vous consacrez du temps à publier sur les réseaux sociaux, sans toujours savoir combien de nouveaux clients cela vous apporte.</p>
+      <p>Vos clients reviennent pour votre savoir-faire et votre accueil, et parlent de vous à leurs proches. Mais votre clientèle reste souvent limitée à votre quartier et à votre réseau.</p>
       <p>Pourtant, des personnes recherchent exactement ce que vous proposez.</p>
-      <p class="quote">Combien deviendraient vos clients si elles connaissaient votre adresse ?</p>
+      <p class="quote">Combien deviendraient vos clients si elles connaissaient votre adresse ?</p>
     </div>
   </div>
 </section>
@@ -105,7 +104,6 @@
   </div>
 </section>
 
-
 <style>
   .cmp-wrap{position:relative;overflow-x:auto;margin-top:24px;border-radius:var(--r);border:1px solid #E6D9EE;background:#fff}
   .cmp{width:100%;border-collapse:collapse;font-size:.95rem;min-width:600px}
@@ -136,19 +134,32 @@
   .stats-demo b{display:block;font-family:var(--titre);font-weight:800;font-size:clamp(1.8rem,4vw,2.4rem);color:var(--violet);line-height:1.1}
   .demo-badge{display:inline-block;background:var(--or);color:var(--encre);font-weight:700;font-size:.78rem;padding:4px 10px;border-radius:999px}
   @media (max-width:820px){.formules,.stats-demo{grid-template-columns:1fr}}
+  .coches{list-style:none;padding:0;margin:14px 0 0}
+  .coches li{position:relative;padding-left:26px;margin-bottom:10px}
+  .coches li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2.4px solid var(--violet);border-bottom:2.4px solid var(--violet);transform:rotate(-45deg)}
+  .formules.f3{grid-template-columns:repeat(3,1fr)}
+  .plus{margin-top:18px;border:1px solid #E6D9EE;border-radius:var(--r);background:#fff}
+  .plus>summary{cursor:pointer;padding:14px 18px;font-weight:700;color:var(--violet-ink);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .plus>summary::-webkit-details-marker{display:none}
+  .plus>summary::after{content:"+";font-size:1.4rem;line-height:1;color:var(--violet)}
+  .plus[open]>summary::after{content:"–"}
+  .plus>summary:focus-visible{outline:3px solid var(--or);outline-offset:2px;border-radius:var(--r)}
+  .plus .plus-corps{padding:0 18px 18px}
+  .plus .plus-corps .cmp-wrap{margin-top:6px}
+  .band .plus{background:transparent;border-color:rgba(251,246,243,.35)}
+  .band .plus>summary,.band .plus>summary::after{color:var(--creme)}
+  .petit{margin:10px 0 0;font-size:.88rem;color:#4A3B52}
+  @media (max-width:820px){.formules,.formules.f3,.stats-demo{grid-template-columns:1fr}}
 </style>
 
 <section class="sec" id="ouverture" aria-labelledby="ouv-t">
   <div class="wrap">
     <div class="center"><span class="eyebrow">Ouverture</span><h2 class="t" id="ouv-t">AfroMap ouvre progressivement. Prenez votre place dès aujourd’hui.</h2>
-    <p class="lead">Quelle que soit votre activité, où que vous soyez en France, préinscrivez votre établissement dès maintenant. Nous vous accompagnerons à l’approche de l’ouverture de votre catégorie dans votre zone géographique.</p></div>
+    <p class="lead">Où que vous soyez en France, préinscrivez votre établissement dès maintenant. Nous vous accompagnerons à l’approche de l’ouverture de votre catégorie dans votre région.</p></div>
     <div class="grid g3" style="margin-top:36px">
-      <div class="card" style="border:1.5px solid var(--violet);background:var(--violet-soft)"><div style="color:var(--violet);margin-bottom:14px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v6"/><path d="M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zm0 0v7"/></svg></div><p style="margin:0 0 10px;font-size:.85rem;color:var(--violet-ink);font-weight:600">Ouverture prévue début 2027 · Paris et Île-de-France</p><h3>Restaurants</h3><p>Faites découvrir votre cuisine, vos spécialités et l’expérience que vous proposez à vos clients.</p></div>
-      <div class="card" style="border:1.5px solid var(--violet);background:var(--violet-soft)"><div style="color:var(--violet);margin-bottom:14px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></div><p style="margin:0 0 10px;font-size:.85rem;color:var(--violet-ink);font-weight:600">Ouverture prévue début 2027 · Paris et Île-de-France</p><h3>Événements</h3><p>Faites connaître vos concerts, festivals, marchés et événements auprès de nouveaux publics. Présentation gratuite, et offre Événement Pro prévue dès l’ouverture.</p></div>
-      <div class="card"><p style="margin:0 0 10px;font-size:.85rem;color:#6B5C73">Préinscriptions ouvertes · Ouverture ultérieure</p><h3>Épiceries</h3><p>Faites découvrir vos produits du pays, vos épices et vos spécialités à une nouvelle clientèle.</p></div>
-      <div class="card"><p style="margin:0 0 10px;font-size:.85rem;color:#6B5C73">Préinscriptions ouvertes · Ouverture ultérieure</p><h3>Coiffure</h3><p>Faites connaître votre expertise des cheveux texturés, vos coupes, tresses et soins.</p></div>
-      <div class="card"><p style="margin:0 0 10px;font-size:.85rem;color:#6B5C73">Préinscriptions ouvertes · Ouverture ultérieure</p><h3>Beauté</h3><p>Valorisez vos prestations et vos soins auprès de celles et ceux qui les recherchent.</p></div>
-      <div class="card"><p style="margin:0 0 10px;font-size:.85rem;color:#6B5C73">Préinscriptions ouvertes · Ouverture ultérieure</p><h3>Cosmétiques</h3><p>Faites découvrir vos produits et vos conseils à une clientèle qui cherche les bons soins.</p></div>
+      <div class="card" style="border:1.5px solid var(--violet);background:var(--violet-soft)"><div style="color:var(--violet);margin-bottom:14px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v7a2 2 0 0 0 2 2v9M10 3v7a2 2 0 0 1-2 2M8 3v6"/><path d="M21 15V2a5 5 0 0 0-5 5v6a2 2 0 0 0 2 2h3zm0 0v7"/></svg></div><p style="margin:0 0 10px;font-size:.85rem;color:var(--violet-ink);font-weight:600">Ouverture prévue début 2027 · Paris et Île-de-France</p><h3>Restaurants</h3><p>Faites découvrir votre cuisine, vos spécialités et l’expérience que vous proposez.</p></div>
+      <div class="card" style="border:1.5px solid var(--violet);background:var(--violet-soft)"><div style="color:var(--violet);margin-bottom:14px"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01"/></svg></div><p style="margin:0 0 10px;font-size:.85rem;color:var(--violet-ink);font-weight:600">Ouverture prévue début 2027 · Paris et Île-de-France</p><h3>Événements</h3><p>Faites connaître vos concerts, festivals, marchés et soirées auprès de nouveaux publics.</p></div>
+      <div class="card"><p style="margin:0 0 10px;font-size:.85rem;color:#6B5C73">Préinscriptions ouvertes · Ouverture ultérieure</p><h3>Épiceries, coiffure, beauté et cosmétiques</h3><p>Produits du pays, expertise des cheveux texturés, soins et conseils : préinscrivez-vous dès maintenant pour être prêt à l’ouverture.</p></div>
     </div>
   </div>
 </section>
@@ -158,34 +169,33 @@
   <div class="wrap">
     <span class="eyebrow">Offre de préinscription</span>
     <h2 class="t" id="eli-t">Trois mois offerts sur votre offre professionnelle.</h2>
-    <p class="lead">Préinscrivez-vous jusqu’au 31 janvier 2027 inclus pour bénéficier de trois mois offerts, dès que l’offre professionnelle est disponible pour votre catégorie et votre zone géographique.</p>
     <div class="card" style="margin-top:22px;border:1.5px solid var(--violet);background:var(--violet-soft)">
-      <h3>Qui peut en bénéficier ?</h3>
-      <ul style="list-style:none;padding:0;margin:14px 0 0"><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Les professionnels préinscrits jusqu’au 31 janvier 2027 inclus, dans toutes les catégories et partout en France.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Dont l’établissement peut être présent sur AfroMap, qu’il soit référencé ou recommandé.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Les trois mois commencent à la disponibilité de l’offre professionnelle pour votre catégorie et votre zone géographique, et jamais avant.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Sans paiement ni engagement : à la fin de la période, aucun passage automatique à un abonnement payant. Vous choisissez librement.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Organisateurs d’événements : présentation gratuite possible ; vos trois mois s’appliqueront à l’offre Événement Pro, prévue dès l’ouverture de la catégorie Événements.</span></li></ul>
-      <p style="margin:12px 0 0;font-size:.9rem;color:#4A3B52">Les conditions précises figurent dans nos <a href="/conditions-commercants/">conditions commerçants</a>. Les trois mois ne se cumulent pas avec les six mois du programme fondateur.</p>
+      <h3>Qui peut en bénéficier ?</h3>
+      <ul class="coches">
+        <li>Les professionnels préinscrits jusqu’au 31 janvier 2027 inclus, dans toutes les catégories et partout en France, dont l’établissement peut être présent sur AfroMap, qu’il soit référencé ou recommandé.</li>
+        <li>Les trois mois commencent à la disponibilité de l’offre professionnelle pour votre catégorie et votre zone géographique, jamais avant.</li>
+        <li>Sans paiement ni engagement : aucun passage automatique à un abonnement payant. Vous choisissez librement.</li>
+        <li>Organisateurs d’événements : vos trois mois s’appliquent à l’offre Événement Pro, prévue dès l’ouverture de la catégorie Événements.</li>
+      </ul>
+      <p class="petit">Les conditions précises figurent dans nos <a href="/conditions-commercants/">conditions commerçants</a>. Les trois mois ne se cumulent pas avec les six mois du programme fondateur.</p>
       <div style="margin-top:16px"><a class="btn" style="width:100%" href="https://tally.so/r/gbMR74" target="_blank" rel="noopener" data-form="gbMR74" data-place="eligibilite">Je profite de mes 3 mois offerts</a></div>
     </div>
   </div>
 </section>
 
-<section class="sec-tight" aria-labelledby="diff-t" style="padding-bottom:0">
-  <div class="wrap">
-    <span class="eyebrow">Visibilité</span>
-    <h2 class="t" id="diff-t">Comment AfroMap fera connaître votre établissement</h2>
-    <ul style="margin:14px 0 0;padding-left:1.2em;max-width:68ch"><li style="margin-bottom:8px">Votre fiche sur afromap.fr, conçue pour être trouvée sur les moteurs de recherche dès l’ouverture.</li><li style="margin-bottom:8px">Nos comptes Instagram et TikTok, qui font découvrir les savoir-faire afro-caribéens.</li><li style="margin-bottom:8px">Les personnes déjà préinscrites, informées de l’ouverture de leur catégorie dans leur région.</li></ul>
-  </div>
-</section>
-
 <section class="sec" id="statistiques" aria-labelledby="sta-t">
   <div class="wrap">
-    <span class="eyebrow">Statistiques</span>
-    <h2 class="t" id="sta-t">Mesurez l’intérêt que suscite votre établissement.</h2>
-    <p class="lead">Combien de personnes consultent votre fiche ? Combien cherchent à vous contacter ou à savoir comment se rendre chez vous ?</p>
-    <p style="max-width:68ch">Avec l’offre Basique, vous pourrez suivre les interactions générées par votre présence sur AfroMap depuis votre tableau de bord professionnel. Des indicateurs concrets pour mieux comprendre votre visibilité et apprécier l’intérêt porté à votre établissement.</p>
+    <span class="eyebrow">Visibilité</span>
+    <h2 class="t" id="sta-t">Comment AfroMap vous fera connaître.</h2>
+    <ul class="coches" style="max-width:68ch">
+      <li>Votre fiche sur afromap.fr, conçue pour être trouvée sur les moteurs de recherche dès l’ouverture.</li>
+      <li>Nos comptes Instagram et TikTok, qui font découvrir les savoir-faire afro-caribéens.</li>
+      <li>Les personnes déjà préinscrites, informées de l’ouverture de leur catégorie dans leur région.</li>
+    </ul>
     <div class="card" style="margin-top:22px" role="figure" aria-labelledby="demo-t">
       <span class="demo-badge">Exemple fictif</span>
-      <h3 id="demo-t" style="margin-top:10px">Votre visibilité en chiffres</h3>
-      <p style="margin:0;color:#4A3B52">30 derniers jours</p>
+      <h3 id="demo-t" style="margin-top:10px">Mesurez l’intérêt que suscite votre établissement</h3>
+      <p style="margin:0;color:#4A3B52">Avec l’offre Basique, depuis votre tableau de bord · 30 derniers jours</p>
       <div class="stats-demo">
         <div><b>328</b>consultations de la fiche</div>
         <div><b>47</b>clics de contact</div>
@@ -193,78 +203,70 @@
       </div>
       <p style="margin:14px 0 0;font-weight:700;color:var(--violet-ink)">Données fictives à titre illustratif. Fonctionnalités prévues dans l’offre Basique.</p>
     </div>
-    <p style="margin:16px 0 0;font-size:.9rem;color:#4A3B52;max-width:72ch">Les statistiques AfroMap mesurent les consultations de votre fiche et les clics sur les fonctionnalités disponibles. Elles ne constituent pas une mesure des visites physiques, des appels effectivement passés, des réservations réalisées ou du chiffre d’affaires généré.</p>
+    <p class="petit" style="max-width:72ch">Ces statistiques mesurent les consultations de votre fiche et les clics sur ses fonctionnalités. Elles ne constituent pas une mesure des visites physiques, des appels effectivement passés, des réservations réalisées ou du chiffre d’affaires généré.</p>
   </div>
 </section>
 
 <section class="sec white" id="formules" aria-labelledby="for-t">
   <div class="wrap">
     <span class="eyebrow">Formules</span>
-    <h2 class="t" id="for-t">Les formules AfroMap, pour les commerces et les organisateurs.</h2>
-    <p class="lead">Les fonctionnalités ci-dessous sont prévues pour l’ouverture. Commerces et organisateurs d’événements ont chacun leurs formules.</p>
+    <h2 class="t" id="for-t">Les formules AfroMap.</h2>
+    <p class="lead">Fonctionnalités prévues pour l’ouverture.</p>
     <h3 class="grp" id="formules-commerces">Commerces</h3>
-    <p class="grp-intro"><b>Présence gratuite</b></p>
-    <div class="formules f2">
+    <div class="formules f3">
       <div class="card"><span class="tag tag-ref">Commerce référencé</span><h3>Une première présence</h3><p class="prixf">Gratuit</p>
-        <ul style="list-style:none;padding:0;margin:14px 0 0"><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Nom, adresse et photo principale.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Mention « Commerce référencé ».</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Espace commerçant limité.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pas de tableau de bord professionnel.</span></li></ul></div>
+        <ul class="coches"><li>Nom, adresse et photo principale.</li><li>Mention « Commerce référencé ».</li><li>Espace commerçant limité, sans tableau de bord.</li></ul></div>
       <div class="card" style="border:2px solid var(--or)"><span class="tag tag-sel">Sélection AfroMap</span><h3>Votre savoir-faire recommandé</h3><p class="prixf">Gratuit</p>
-        <ul style="list-style:none;padding:0;margin:14px 0 0"><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Fiche complète et recommandation éditoriale.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Description, « Notre histoire », galerie, horaires.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Spécialités, menus ou tarifs, coordonnées et liens.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Espace commerçant limité.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pas de tableau de bord professionnel.</span></li></ul>
-        <p style="margin:10px 0 0;font-size:.88rem;color:#4A3B52">La recommandation ne se demande pas : elle est attribuée selon notre <a href="/notre-methode-de-selection/">méthode de sélection</a>.</p></div>
-    </div>
-    <p class="grp-intro" style="margin-top:28px"><b>Offre professionnelle</b></p>
-    <p class="grp-intro">Pour les commerces référencés comme pour les commerces recommandés, au même tarif et avec les mêmes avantages.</p>
-    <div class="formules f2">
+        <ul class="coches"><li>Fiche complète et recommandation éditoriale.</li><li>Description, « Notre histoire », galerie, horaires, menus ou tarifs, coordonnées.</li><li>Espace commerçant limité, sans tableau de bord.</li></ul>
+        <p class="petit">La recommandation ne se demande pas : elle est attribuée selon notre <a href="/notre-methode-de-selection/">méthode de sélection</a>.</p></div>
       <div class="card" style="border:1.5px solid var(--violet);background:var(--violet-soft)"><span class="tag" style="background:var(--violet);color:#fff">Offre Basique</span><h3>Votre visibilité en chiffres</h3><p class="prixf">39,99 € <span style="font-size:1rem;font-weight:600;color:var(--encre)">/ mois</span></p>
         <p style="margin:0;font-weight:700;color:var(--violet-ink)">Trois mois offerts si vous vous préinscrivez jusqu’au 31 janvier 2027 inclus (professionnels éligibles).</p>
-        <p style="margin:14px 0 4px;font-weight:700">Ce que l’offre Basique vous apporte :</p>
-        <ul style="margin:0;padding-left:1.2em;font-size:.95rem"><li style="margin-bottom:6px"><b>Votre commerce est référencé ?</b> Votre fiche passe de l’essentiel (nom, adresse, photo) à une vitrine complète : description, « Notre histoire », galerie, horaires, coordonnées, menu ou tarifs, réservation et itinéraire. Et vous suivez vos statistiques.</li><li><b>Votre commerce est recommandé ?</b> Votre fiche complète reste gratuite. L’offre Basique y ajoute votre tableau de bord : combien de personnes consultent votre fiche, cliquent pour vous contacter ou pour venir jusqu’à vous.</li></ul>
-        <ul style="list-style:none;padding:0;margin:14px 0 0"><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Fiche complète.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Vous mettez à jour vos informations ; AfroMap les vérifie avant publication.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Espace commerçant et tableau de bord professionnel.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Trois statistiques : consultations, clics de contact, clics sur l’itinéraire.</span></li></ul>
-        <p style="margin:10px 0 0;font-size:.88rem;color:#4A3B52">Sans engagement. Fonctionnalités prévues, disponibles dès l’ouverture de l’offre pour votre activité et votre région.</p></div>
-      
+        <ul class="coches"><li>Commerce référencé : votre fiche devient complète.</li><li>Commerce recommandé : vous ajoutez le tableau de bord.</li><li>Trois statistiques : consultations, clics de contact, clics sur l’itinéraire.</li></ul>
+        <p class="petit">Même tarif et mêmes avantages pour les commerces référencés et recommandés. Sans engagement.</p></div>
     </div>
-    <div class="cmp-wrap" role="region" aria-label="Comparatif des formules" tabindex="0"><table class="cmp">
-        <caption class="sr">Comparatif des fonctionnalités prévues : offres gratuites (commerce référencé, commerce recommandé) et offre payante (offre Basique)</caption>
+    <details class="plus">
+      <summary>Voir le comparatif détaillé des formules commerces</summary>
+      <div class="plus-corps">
+        <div class="cmp-wrap" role="region" aria-label="Comparatif des formules" tabindex="0"><table class="cmp">
+        <caption class="sr">Comparatif des fonctionnalités prévues : offres gratuites (commerce référencé, commerce recommandé) et offre payante (offre Basique)</caption>
         <colgroup><col><col span="2"><col class="col-payant"></colgroup>
         <thead><tr class="grp-row"><td></td><th scope="colgroup" colspan="2" class="grp-gratuit">Gratuit</th><th scope="col" class="grp-payant">Payant</th></tr><tr><th scope="col">Fonctionnalité prévue</th><th scope="col">Commerce référencé</th><th scope="col">Commerce recommandé</th><th scope="col" class="th-payant">Offre Basique</th></tr></thead>
         <tbody><tr><th scope="row">Nom de l’établissement</th><td>Oui</td><td>Oui</td><td>Oui</td></tr><tr><th scope="row">Adresse</th><td>Oui</td><td>Oui</td><td>Oui</td></tr><tr><th scope="row">Photo principale</th><td>Oui</td><td>Oui</td><td>Oui</td></tr><tr><th scope="row">Mention du statut (référencé ou recommandé)</th><td>Oui</td><td>Oui</td><td>Oui</td></tr><tr><th scope="row">Description</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td><td>Oui</td></tr><tr><th scope="row">Notre histoire</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td><td>Oui</td></tr><tr><th scope="row">Horaires</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td><td>Oui</td></tr><tr><th scope="row">Téléphone</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td><td>Oui</td></tr><tr><th scope="row">WhatsApp</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td><td>Oui</td></tr><tr><th scope="row">Site internet</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td><td>Oui</td></tr><tr><th scope="row">Réseaux sociaux</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td><td>Oui</td></tr><tr><th scope="row">Galerie de photos</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td><td>Oui</td></tr><tr><th scope="row">Spécialités et prestations</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td><td>Oui</td></tr><tr><th scope="row">Carte, menu ou catalogue</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td><td>Oui</td></tr><tr><th scope="row">Réservation externe</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td><td>Oui</td></tr><tr><th scope="row">Bouton d’itinéraire</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td><td>Oui</td></tr><tr><th scope="row">Gestion de la fiche (dans les limites de la formule, sous modération)</th><td>Oui</td><td>Oui</td><td>Oui</td></tr><tr><th scope="row">Statistiques de consultations de la fiche</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td></tr><tr><th scope="row">Statistiques de clics de contact</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td></tr><tr><th scope="row">Statistiques de clics sur l’itinéraire</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td></tr><tr class="prix"><th scope="row">Prix</th><td>0 €</td><td>0 €</td><td>39,99 € / mois</td></tr></tbody>
-      </table></div>
-    <p style="margin:10px 0 0;font-size:.85rem;color:#4A3B52">L’espace commerçant permet de consulter votre fiche et de demander des modifications ; le tableau de bord professionnel, réservé à l’offre Basique, présente vos statistiques. TVA non applicable, article 293 B du CGI.</p>
-    <p class="card" style="margin:20px 0 0;border:2px solid var(--or)">La recommandation éditoriale Sélection AfroMap est indépendante de toute souscription commerciale. L’offre Basique est accessible aux commerces référencés comme aux commerces recommandés, au même tarif et avec les mêmes fonctionnalités professionnelles. Souscrire un abonnement ne permet ni d’obtenir une recommandation AfroMap ni de bénéficier d’une priorité dans le classement des résultats.</p>
-    
+        </table></div>
+        <p class="petit">L’espace commerçant permet de consulter votre fiche et de demander des modifications ; vous mettez à jour vos informations et AfroMap les vérifie avant publication. Le tableau de bord professionnel, réservé à l’offre Basique, présente vos statistiques.</p>
+      </div>
+    </details>
+
     <h3 class="grp" id="formules-evenements" style="margin-top:44px">Organisateurs d’événements</h3>
-    <p class="grp-intro">Concerts, festivals, marchés, soirées : une présentation gratuite, et l’offre Événement Pro dès l’ouverture.</p>
     <div class="formules f2">
       <div class="card"><span class="tag tag-ref">Offre gratuite</span><h3>Présentez votre activité</h3><p class="prixf">Gratuit</p>
-        <ul style="list-style:none;padding:0;margin:14px 0 0"><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Présentation de l’organisateur.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Un événement listé, sur votre fiche et dans l’agenda.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>3 photos.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Mention « référencé » ou « recommandé ».</span></li></ul>
-        <p style="margin:10px 0 0;font-size:.88rem;color:#4A3B52">Les organisateurs peuvent être référencés ou recommandés, qu’ils souscrivent ou non une offre.</p></div>
+        <ul class="coches"><li>Présentation de l’organisateur et 3 photos.</li><li>Un événement listé, sur votre fiche et dans l’agenda.</li><li>Mention « référencé » ou « recommandé ».</li></ul></div>
       <div class="card" style="border:1.5px solid var(--violet);background:var(--violet-soft)"><span class="tag" style="background:var(--violet);color:#fff">Événement Pro</span><h3>Vos événements mis en valeur, vos résultats en chiffres</h3><p class="prixf">19,99 € <span style="font-size:1rem;font-weight:600;color:var(--encre)">/ mois</span></p>
         <p style="margin:0;font-weight:700;color:var(--violet-ink)">Trois mois offerts si vous vous préinscrivez jusqu’au 31 janvier 2027 inclus (organisateurs éligibles).</p>
-        <ul style="list-style:none;padding:0;margin:14px 0 0"><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Fiche organisateur complète : « Notre histoire », savoir-faire, coordonnées, site internet, réseaux sociaux, 5 photos.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Jusqu’à 4 événements listés, dont 1 événement détaillé : présentation enrichie, programme, lien vers la billetterie, galerie.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Gestion autonome de votre fiche et de vos événements.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Tableau de bord : consultations, clics de contact, clics vers la billetterie, et un bilan 48 heures après l’événement.</span></li></ul>
-        <p style="margin:10px 0 0;font-size:.88rem;color:#4A3B52">Sans engagement. Pour les événements de 500 participants au plus par date.</p></div>
+        <ul class="coches"><li>Fiche organisateur complète et 5 photos.</li><li>Jusqu’à 4 événements listés, dont 1 détaillé : programme, billetterie, galerie.</li><li>Tableau de bord, avec un bilan 48 heures après l’événement.</li></ul>
+        <p class="petit">Sans engagement. Pour les événements de 500 participants au plus par date.</p></div>
     </div>
-    <div class="cmp-wrap" role="region" aria-label="Comparatif des formules organisateurs" tabindex="0"><table class="cmp">
-        <caption class="sr">Comparatif des fonctionnalités prévues pour les organisateurs d’événements : offre gratuite et offre payante Événement Pro</caption>
+    <details class="plus">
+      <summary>Voir le comparatif détaillé des formules organisateurs</summary>
+      <div class="plus-corps">
+        <div class="cmp-wrap" role="region" aria-label="Comparatif des formules organisateurs" tabindex="0"><table class="cmp">
+        <caption class="sr">Comparatif des fonctionnalités prévues pour les organisateurs d’événements : offre gratuite et offre payante Événement Pro</caption>
         <colgroup><col><col><col class="col-payant"></colgroup>
         <thead><tr class="grp-row"><td></td><th scope="col" class="grp-gratuit">Gratuit</th><th scope="col" class="grp-payant">Payant</th></tr><tr><th scope="col">Fonctionnalité prévue</th><th scope="col">Offre gratuite</th><th scope="col" class="th-payant">Événement Pro</th></tr></thead>
         <tbody><tr><th scope="row">Présentation de l’organisateur</th><td>Oui</td><td>Oui</td></tr><tr><th scope="row">Mention du statut (référencé ou recommandé)</th><td>Oui</td><td>Oui</td></tr><tr><th scope="row">Photos</th><td>3</td><td>5</td></tr><tr><th scope="row">Événements listés (fiche et agenda)</th><td>1</td><td>4</td></tr><tr><th scope="row">Événement détaillé (présentation enrichie et recherche du guide)</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>1 à la fois</td></tr><tr><th scope="row">Notre histoire et savoir-faire</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td></tr><tr><th scope="row">Coordonnées professionnelles</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td></tr><tr><th scope="row">Site internet</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td></tr><tr><th scope="row">Réseaux sociaux</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td></tr><tr><th scope="row">Présentation enrichie de l’événement</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td></tr><tr><th scope="row">Programme détaillé</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td></tr><tr><th scope="row">Lien vers la billetterie</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td></tr><tr><th scope="row">Galerie de l’événement</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td></tr><tr><th scope="row">Statistiques de consultations (fiche et événement détaillé)</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td></tr><tr><th scope="row">Statistiques de clics de contact</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td></tr><tr><th scope="row">Statistiques de clics vers la billetterie</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td></tr><tr><th scope="row">Bilan après l’événement (tableau de bord, 48 h après)</th><td><span aria-hidden="true">—</span><span class="sr">Non</span></td><td>Oui</td></tr><tr><th scope="row">Taille des événements</th><td>Toutes</td><td>500 participants au plus par date</td></tr><tr class="prix"><th scope="row">Prix</th><td>0 €</td><td>19,99 € / mois</td></tr></tbody>
-      </table></div>
-    <p style="margin:10px 0 0;font-size:.85rem;color:#4A3B52">Un événement listé affiche son nom, sa date, sa ville, son type et son statut, sur votre fiche, et peut apparaître dans l’agenda. Un événement détaillé présente en plus son programme, sa billetterie et sa galerie, et peut apparaître dans les résultats de recherche ; il est remplacé lorsqu’il se termine, est annulé ou arrêté. Le nombre de participants est celui que vous déclarez. TVA non applicable, article 293 B du CGI.</p>
-    <p class="card" style="margin:20px 0 0;border:2px solid var(--or)">La recommandation éditoriale Sélection AfroMap est indépendante de toute souscription. Souscrire Événement Pro ne permet ni d’obtenir une recommandation AfroMap ni de bénéficier d’une priorité dans le classement des résultats.</p>
-    <p style="margin:18px 0 0;text-align:center"><a href="/exemple-fiche/#exemples">Voir trois exemples de fiches →</a></p>
-  </div>
-</section>
+        </table></div>
+        <p class="petit">Un événement listé affiche son nom, sa date, sa ville, son type et son statut, sur votre fiche, et peut apparaître dans l’agenda. Un événement détaillé présente en plus son programme, sa billetterie et sa galerie, et peut apparaître dans les résultats de recherche ; il est remplacé lorsqu’il se termine, est annulé ou arrêté. Le nombre de participants est celui que vous déclarez. Les organisateurs peuvent être référencés ou recommandés, qu’ils souscrivent ou non une offre.</p>
+      </div>
+    </details>
+    <p class="petit">TVA non applicable, article 293 B du CGI.</p>
 
-<section class="sec" id="offres-a-venir" aria-labelledby="av-t">
-  <div class="wrap">
-    <span class="eyebrow">Offres à venir</span>
-    <h2 class="t" id="av-t">D’autres offres sont en préparation.</h2>
-    <div class="formules f2">
-      <div class="card" style="border:1.5px dashed var(--violet)"><span class="tag" style="background:#F1ECEF;color:var(--violet-ink)">Commerces</span><h3>Standard et Premium</h3>
-        <p style="margin:6px 0 0">Deux offres professionnelles supplémentaires, ouvertes aux commerces référencés comme aux commerces recommandés, au même tarif et avec les mêmes avantages.</p></div>
-      <div class="card" style="border:1.5px dashed var(--violet)"><span class="tag" style="background:#F1ECEF;color:var(--violet-ink)">Organisateurs d’événements</span><h3>Organisateur Pro, Organisateur Premium et Présence Pro – Grands événements</h3>
-        <p style="margin:6px 0 0">Des offres plus complètes pour les organisateurs, et une offre dédiée aux événements de plus de 500 participants par date.</p></div>
+    <p class="card" style="margin:22px 0 0;border:2px solid var(--or)">La recommandation éditoriale Sélection AfroMap est indépendante de toute souscription commerciale. Les offres payantes sont accessibles aux établissements référencés comme aux établissements recommandés, au même tarif et avec les mêmes fonctionnalités. Souscrire un abonnement ne permet ni d’obtenir une recommandation AfroMap ni de bénéficier d’une priorité dans le classement des résultats.</p>
+
+    <div id="offres-a-venir" style="margin-top:22px">
+      <p style="margin:0"><b>D’autres offres sont en préparation :</b> Standard et Premium pour les commerces ; Organisateur Pro, Organisateur Premium et Présence Pro – Grands événements (plus de 500 participants par date) pour les organisateurs.</p>
+      <p class="petit">Leur contenu et leurs tarifs seront présentés avant leur ouverture. Aucune souscription ne se fait sans votre accord explicite.</p>
     </div>
-    <p style="margin:14px 0 0;font-size:.88rem;color:#4A3B52">Leur contenu et leurs tarifs seront présentés avant leur ouverture. Aucune souscription ne se fait sans votre accord explicite.</p>
+    <p style="margin:18px 0 0;text-align:center"><a href="/exemple-fiche/#exemples">Voir trois exemples de fiches →</a></p>
   </div>
 </section>
 
@@ -272,20 +274,23 @@
   <div class="wrap">
     <div class="band" style="border-radius:var(--r);padding:clamp(24px,3.5vw,40px)">
       <span class="eyebrow">Programme des commerçants fondateurs AfroMap</span>
-      <h2 class="t" id="fon-t">Et si vous faisiez partie des premiers commerçants fondateurs AfroMap ?</h2>
-      <p>Rejoignez une aventure qui valorise votre savoir-faire et contribuez au développement d’un guide pensé aussi pour les professionnels.</p>
-      <p style="margin-bottom:6px">En devenant fondateur, vous bénéficiez :</p>
+      <h2 class="t" id="fon-t">Et si vous faisiez partie des premiers commerçants fondateurs AfroMap ?</h2>
+      <p style="margin-bottom:6px">En devenant fondateur, vous bénéficiez :</p>
       <ul style="margin:0 0 14px;padding-left:1.2em">
-        <li>De six mois offerts sur l’offre professionnelle la plus complète disponible pour votre catégorie.</li>
-        <li>Des nouvelles fonctionnalités professionnelles mises à disposition pendant cette période.</li>
-        <li>De la distinction Commerce fondateur ou Organisateur fondateur.</li>
-        <li>D’une place aux premières loges pour tester les fonctionnalités d’AfroMap et contribuer à leur amélioration.</li>
+        <li>de six mois offerts sur l’offre professionnelle la plus complète disponible pour votre catégorie, nouvelles fonctionnalités comprises ;</li>
+        <li>de la distinction Commerce fondateur ou Organisateur fondateur ;</li>
+        <li>d’une place aux premières loges pour tester AfroMap et contribuer à son amélioration.</li>
       </ul>
-      <p>Les places sont limitées et leur attribution est soumise aux conditions du programme fondateur.</p>
-      <p style="font-size:.92rem;margin-bottom:6px">Pour devenir commerçant fondateur, il faut :</p>
-      <ul style="font-size:.92rem;margin:0 0 12px;padding-left:20px"><li>répondre aux mêmes critères que les établissements recommandés dans la Sélection AfroMap, décrits dans notre <a href="/notre-methode-de-selection/" style="color:inherit;text-decoration:underline">méthode de sélection</a> ;</li><li>accepter de participer au programme : tester les fonctionnalités d’AfroMap, répondre à nos mini-questionnaires et nous faire part de vos suggestions ;</li><li>faire partie des 10 premiers professionnels admissibles de votre catégorie en France : 5 en Île-de-France et 5 dans les autres régions, par ordre d’inscription.</li></ul>
-      <p style="font-size:.92rem">10 places par catégorie : 5 en Île-de-France et 5 dans les autres régions. Candidatures jusqu’au 31 janvier 2027 inclus. Les six mois commencent à l’ouverture de votre catégorie dans votre zone géographique (ou, pour les organisateurs, à la disponibilité de leur offre), après l’admission définitive. Si toutes les places sont attribuées, vous conservez vos trois mois offerts.</p>
-      <p style="font-size:.92rem">La distinction fondateur reconnaît votre participation aux débuts d’AfroMap et votre contribution à son développement.</p>
+      <p>10 places par catégorie : 5 en Île-de-France et 5 dans les autres régions, attribuées par ordre d’inscription. Candidatures jusqu’au 31 janvier 2027 inclus.</p>
+      <details class="plus" style="margin-bottom:18px">
+        <summary>Conditions du programme</summary>
+        <div class="plus-corps">
+          <p style="font-size:.92rem;margin:0 0 6px">Pour devenir commerçant fondateur, il faut :</p>
+          <ul style="font-size:.92rem;margin:0 0 12px;padding-left:20px"><li>répondre aux mêmes critères que les établissements recommandés dans la Sélection AfroMap, décrits dans notre <a href="/notre-methode-de-selection/" style="color:inherit;text-decoration:underline">méthode de sélection</a> ;</li><li>accepter de participer au programme : tester les fonctionnalités d’AfroMap, répondre à nos mini-questionnaires et nous faire part de vos suggestions ;</li><li>faire partie des 10 premiers professionnels admissibles de votre catégorie en France : 5 en Île-de-France et 5 dans les autres régions, par ordre d’inscription.</li></ul>
+          <p style="font-size:.92rem;margin:0 0 8px">Les six mois commencent à l’ouverture de votre catégorie dans votre zone géographique (ou, pour les organisateurs, à la disponibilité de leur offre), après l’admission définitive. Si toutes les places sont attribuées, vous conservez vos trois mois offerts.</p>
+          <p style="font-size:.92rem;margin:0">La distinction fondateur reconnaît votre participation aux débuts d’AfroMap et votre contribution à son développement.</p>
+        </div>
+      </details>
       <a class="btn btn-creme" style="width:100%" href="https://tally.so/r/gbMR74" target="_blank" rel="noopener" data-form="gbMR74" data-place="fondateurs">Devenir commerçant fondateur</a>
       <p style="margin:12px 0 0;text-align:center;font-size:.9rem">Sans paiement ni abonnement.</p>
     </div>
@@ -297,14 +302,7 @@
     <span class="eyebrow">Notre engagement</span>
     <h2 class="t" id="sel-t">La confiance ne s’achète pas.</h2>
     <p class="lead">La recommandation éditoriale Sélection AfroMap repose exclusivement sur nos critères de qualité. Elle est gratuite.</p>
-    <p style="max-width:68ch">L’offre Basique permet de suivre la visibilité de votre établissement. Elle n’influence ni notre décision de vous recommander, ni l’ordre des résultats.</p>
-    <p style="max-width:68ch">Ni l’abonnement, ni le statut de commerçant fondateur ne donnent accès à la Sélection AfroMap.</p>
-    <div class="card" style="margin-top:28px;border:2px solid var(--or)">
-      <span class="tag tag-sel">Sélection AfroMap</span>
-      <h3>Une reconnaissance de la qualité de votre travail.</h3>
-      <p>Les établissements de la Sélection AfroMap sont recommandés pour la qualité de leur offre et de l’expérience proposée à leurs clients.</p>
-      <ul style="list-style:none;padding:0;margin:14px 0 0"><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Une évaluation selon des critères propres à votre activité.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Une recommandation expliquée aux consommateurs.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Une recommandation indépendante de toute souscription commerciale.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Une présence gratuite.</span></li><li style="display:flex;gap:10px;margin-bottom:10px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:0 0 auto;margin-top:4px;color:var(--violet)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Une rubrique « Notre histoire » sur votre fiche, rédigée et validée par vous.</span></li></ul>
-    </div>
+    <p style="max-width:68ch">Ni l’abonnement, ni le statut de commerçant fondateur ne donnent accès à la Sélection AfroMap. Chaque établissement est évalué selon des critères propres à son activité, et chaque recommandation est expliquée aux consommateurs.</p>
     <p style="margin:22px 0 0;text-align:center"><a href="/notre-methode-de-selection/">Découvrir notre méthode de sélection →</a></p>
   </div>
 </section>
