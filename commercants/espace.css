@@ -1,0 +1,165 @@
+/* Espaces privés AfroMap (fondateurs, testeurs, administration) — charte : violet #5E2A8C, crème #FBF6F3, or #E2B04F, encre #24132B, rose #D12864 */
+@font-face{font-family:"Bricolage Grotesque";src:url("/fonts/bricolage-grotesque-latin-800-normal.woff2") format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:"Figtree";src:url("/fonts/figtree-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Figtree";src:url("/fonts/figtree-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{--violet:#5E2A8C;--violet-ink:#4A1F70;--violet-soft:#EFE7F5;--creme:#FBF6F3;--or:#E2B04F;--encre:#24132B;--muted:#4A3B52;--rose:#D12864;
+  --titre:"Bricolage Grotesque",system-ui,sans-serif;--texte:"Figtree",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--encre);font:400 1.0625rem/1.6 var(--texte)}
+[hidden]{display:none!important}
+a{color:var(--violet-ink);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--titre);font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:0 0 .4em}
+h1{font-size:clamp(1.75rem,4vw,2.5rem)}
+.bandeau{margin:0;padding:.5rem 1rem;background:var(--encre);color:var(--creme);text-align:center;font-weight:600;font-size:.9375rem}
+.entete{display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:1080px;margin:0 auto;padding:1rem 1.25rem}
+.logo img{display:block;height:36px;width:auto}
+.entete-actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:flex-end}
+.lien{background:none;border:0;padding:.5rem .75rem;min-height:44px;font:600 .9375rem var(--texte);color:var(--violet-ink);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.contenu{max-width:1080px;margin:0 auto;padding:.5rem 1.25rem 3rem}
+.chapeau{color:var(--muted);max-width:60ch}
+.info{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.75em 1.4em;border-radius:999px;border:2px solid var(--violet);background:var(--violet);color:#fff;font:600 1rem/1.2 var(--texte);text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--violet-ink);border-color:var(--violet-ink);color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn-ghost{background:transparent;color:var(--violet-ink)}
+.btn-ghost:hover{background:var(--violet-soft);color:var(--violet-ink)}
+label{display:block;font-weight:600;margin-bottom:.35rem}
+input,select{width:100%;min-height:48px;padding:.6rem .85rem;border:2px solid #CDBFD8;border-radius:12px;background:#fff;color:var(--encre);font:400 1rem var(--texte)}
+input:focus,select:focus{border-color:var(--violet);outline:none}
+.formulaire{max-width:440px;display:grid;gap:.75rem;margin-top:1.25rem}
+.recherche{display:grid;grid-template-columns:1fr 1.4fr auto;gap:.75rem;align-items:end;margin:1.5rem 0 1rem;padding:1rem;background:#fff;border-radius:18px;box-shadow:0 1px 3px rgba(36,19,43,.08)}
+@media (max-width:640px){.recherche{grid-template-columns:1fr}}
+.cartes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1rem}
+.carte{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 1px 3px rgba(36,19,43,.08)}
+.carte-lien{display:block;color:inherit;text-decoration:none;height:100%}
+.carte-lien:hover h3{color:var(--violet)}
+.carte-corps{padding:1rem 1.1rem 1.2rem}
+.carte h3{font-size:1.25rem;margin:.3rem 0}
+.carte-sous-titre{margin:0 0 .4rem;color:var(--muted);font-size:.9375rem}
+.carte-lieu{margin:0;font-weight:600;font-size:.9375rem}
+.vignette{aspect-ratio:16/10;background:linear-gradient(135deg,var(--violet),var(--violet-ink));display:flex;align-items:center;justify-content:center;overflow:hidden}
+.vignette span{font:800 3rem var(--titre);color:var(--creme);opacity:.9}
+.vignette img{width:100%;height:100%;object-fit:cover;display:block}
+.pastilles{display:flex;flex-wrap:wrap;gap:.35rem;margin:0}
+.pastille{display:inline-block;padding:.15rem .6rem;border-radius:999px;background:var(--violet-soft);color:var(--violet-ink);font-size:.8125rem;font-weight:600}
+.pastille-reco{background:var(--or);color:var(--encre)}
+.pastille-statut{background:var(--encre);color:var(--creme)}
+.retour{font-weight:600;text-decoration:none}
+.fiche{background:#fff;border-radius:22px;padding:0 0 1.5rem;overflow:hidden;box-shadow:0 1px 3px rgba(36,19,43,.08)}
+.fiche-tete .vignette{aspect-ratio:21/9}
+.fiche-tete>div:last-child{padding:1.25rem 1.5rem 0}
+.fiche-sous-titre{color:var(--muted);margin:0}
+.fiche-infos{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1rem;margin:1.25rem 1.5rem}
+.fiche-infos dt{font-weight:600}
+.fiche-infos dd{margin:0}
+.fiche-texte{margin:0 1.5rem 1rem;max-width:68ch}
+.fiche-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.25rem 1.5rem}
+.galerie{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:.6rem;margin:1rem 1.5rem}
+.galerie img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:12px}
+.fiche-note{margin:1rem 1.5rem 0;color:var(--muted);font-size:.9375rem;font-style:italic}
+@media (max-width:520px){.fiche-infos{grid-template-columns:1fr}.fiche-infos dd{margin-bottom:.4rem}}
+.pied{max-width:1080px;margin:0 auto;padding:1.5rem 1.25rem 2.5rem;color:var(--muted);font-size:.875rem;border-top:1px solid #E6DCEB}
+/* --- Ajouts pour l'espace fondateurs et l'administration (11-12-2026) --- */
+h2{font-size:1.5rem}
+textarea{width:100%;min-height:8rem;padding:.6rem .85rem;border:2px solid #CDBFD8;border-radius:12px;background:#fff;color:var(--encre);font:400 1rem/1.5 var(--texte);resize:vertical}
+textarea:focus{border-color:var(--violet);outline:none}
+input[type=checkbox]{width:22px;height:22px;min-height:0;margin:.15rem 0 0;accent-color:var(--violet);flex:none}
+input[type=file]{padding:.5rem;min-height:0}
+.aide{display:block;font-weight:400;color:var(--muted);font-size:.875rem;margin-top:.15rem}
+.carte-bloc{background:#fff;border-radius:18px;padding:1.25rem 1.4rem;margin:1rem 0;box-shadow:0 1px 3px rgba(36,19,43,.08)}
+.carte-bloc>h2:first-child{margin-top:0}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
+.champ{display:flex;flex-direction:column}
+.champ-large{grid-column:1/-1}
+.case{display:flex;gap:.7rem;align-items:flex-start;font-weight:400;margin:.6rem 0}
+.etat{display:inline-block;padding:.25rem .8rem;border-radius:999px;font-weight:600;font-size:.9375rem;background:var(--violet-soft);color:var(--violet-ink)}
+.etat-en_relecture{background:#FFF1D6;color:#6B4A00}
+.etat-a_corriger{background:#FCE3EC;color:#8A1240}
+.etat-validee{background:#DFF3E4;color:#1E5631}
+.etat-retiree{background:var(--encre);color:var(--creme)}
+.alerte{border-left:4px solid var(--rose);background:#FCE3EC;padding:.8rem 1rem;border-radius:0 12px 12px 0;margin:1rem 0}
+.note{border-left:4px solid var(--or);background:#FFF6E3;padding:.8rem 1rem;border-radius:0 12px 12px 0;margin:1rem 0}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem;align-items:center}
+.photos-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem;margin:.6rem 0}
+.photo-vignette{position:relative;background:var(--violet-soft);border-radius:12px;overflow:hidden;aspect-ratio:4/3}
+.photo-vignette img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-vignette button{position:absolute;right:.35rem;bottom:.35rem;min-height:36px;padding:.3rem .7rem;border-radius:999px;border:0;background:rgba(36,19,43,.85);color:#fff;font:600 .8125rem var(--texte);cursor:pointer}
+.onglets{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0;border-bottom:2px solid #E6DCEB}
+.onglets button{background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:.7rem 1rem;min-height:44px;font:600 1rem var(--texte);color:var(--muted);cursor:pointer}
+.onglets button[aria-selected=true]{color:var(--violet-ink);border-bottom-color:var(--violet)}
+.tableau{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;font-size:.9375rem}
+.tableau th,.tableau td{padding:.6rem .7rem;text-align:left;border-bottom:1px solid #EEE6F2;vertical-align:top}
+.tableau th{background:var(--violet-soft);font-weight:600}
+.tableau-defile{overflow-x:auto}
+.btn-petit{min-height:40px;padding:.45em 1em;font-size:.9375rem}
+.btn-alerte{background:#fff;border-color:var(--rose);color:#8A1240}
+.btn-alerte:hover{background:#FCE3EC;border-color:var(--rose);color:#8A1240}
+[aria-invalid=true]{border-color:var(--rose)!important}
+.erreur-champ{display:block;margin-top:.35rem;color:#8A1240;font-weight:600;font-size:.9375rem}
+/* Textes saisis par les commerçants : un mot très long (lien, suite de lettres) revient à la ligne au lieu de déborder. */
+main :is(p,dd,dt,h1,h2,h3,li,a,span,td,th,label){overflow-wrap:anywhere}
+/* --- Parcours testeur (lot B, 14-12-2026) --- */
+.choix{border:0;padding:0;margin:1rem 0 0}
+.choix legend{font-weight:600;margin-bottom:.2rem}
+input[type=radio]{width:22px;height:22px;min-height:0;margin:.15rem 0 0;accent-color:var(--violet);flex:none}
+.notice{font-size:.9375rem;color:var(--encre)}
+.notice h2{font-size:1.125rem}
+.succes{border-left:4px solid #2E7D4F;background:#DFF3E4;color:#1E5631;padding:.8rem 1rem;border-radius:0 12px 12px 0;margin:1rem 0}
+.pastille-ref{background:#EFE9F3;color:var(--muted)}
+.carte-jaimes{margin:.35rem 0 0;font-size:.875rem;color:var(--muted)}
+.reactions{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:1rem 0}
+.reactions .aide,.reactions .info{flex-basis:100%;margin:0}
+.btn-reaction{min-height:44px;padding:.5rem 1.1rem;border-radius:999px;border:2px solid #CDBFD8;background:#fff;color:var(--encre);font:600 1rem var(--texte);cursor:pointer}
+.btn-reaction[aria-pressed=true]{border-color:var(--rose);background:#FCE3EC;color:#8A1240}
+.btn-reaction:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+.autour{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin:.75rem 0}
+.autour .aide{margin:0}
+.zone-danger{border:2px solid #F2C1D3}
+.fiche>.reactions{margin:1rem 1.5rem 0}
+.fiche>h2,.fiche>.note{margin-left:1.5rem;margin-right:1.5rem}
+/* --- Fiche restaurant et offre (lot C, 14-12-2026) --- */
+.tableau-offre td{text-align:center;white-space:nowrap}
+.tableau-offre caption{text-align:left;padding:.4rem 0}
+#bloc-offre{margin-top:2rem}
+.tableau-offre{font-size:.875rem}
+.tableau-offre :is(th,td,caption){overflow-wrap:normal;word-break:normal;hyphens:manual}
+.tableau-offre caption{caption-side:top;color:var(--muted);font-size:.875rem}
+.tableau-offre thead th{text-align:center;padding:.5rem .35rem}
+.tableau-offre thead th:first-child{text-align:left}
+.tableau-offre .sous-entete{display:block;font-weight:400;font-size:.75rem;color:var(--muted)}
+.tableau-offre tbody th{font-weight:600}
+@media (max-width:480px){.tableau-offre :is(th,td){padding:.45rem .2rem}.tableau-offre{font-size:.8125rem}.tableau-offre thead th{font-size:.75rem;padding:.45rem .2rem}}
+/* Lot D : événements */
+.liste-simple{margin:.4rem 0 .8rem;padding-left:1.2rem}
+.liste-simple li{margin:.25rem 0}
+.etiquette{display:block;font-weight:600;margin-bottom:.35rem}
+#form-evenement h3{margin-top:1.4rem}
+.carte-evenement{display:block;text-decoration:none;color:inherit}
+.carte-evenement .date-evenement{font-weight:700;color:var(--violet)}
+.evenements-fiche{list-style:none;padding:0;margin:.5rem 0}
+.evenements-fiche li{padding:.6rem 0;border-bottom:1px solid #EFE9F3}
+.evenements-fiche li:last-child{border-bottom:0}
+.statut-annule{text-decoration:line-through}
+#bloc-agenda>h2:last-child{margin-top:2.25rem}
+.fiche>.evenements-fiche,.fiche>p.info,.fiche>p.alerte{margin-left:1.5rem;margin-right:1.5rem}
+/* Fiche : libellés selon la catégorie (organisateur d'événements ou commerce) */
+#vue-fiche:not(.mode-orga) .lib-orga,#vue-fiche.mode-orga .lib-commerce,#vue-fiche.mode-orga .seul-commerce,#vue-fiche:not(.mode-orga) .seul-orga{display:none}
+/* Tableaux : pas de coupure au milieu des mots (« Validé e », « Retire r ») ; le tableau défile s'il est trop large (14-12-2026). */
+main .tableau :is(th,td,span,a,button){overflow-wrap:normal;word-break:normal}
+.tableau .etat,.tableau .btn,.tableau button{white-space:nowrap}
+.fiche>p.organise-par{margin:0 1.5rem .75rem}
+/* Lot E — statistiques (14-12-2026) */
+.indicateurs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.75rem;margin:1rem 0}
+.indicateur{background:var(--violet-soft);border-radius:14px;padding:1rem 1.1rem}
+.indicateur-valeur{margin:0;font:800 2rem/1.1 var(--titre,inherit);color:var(--violet-ink)}
+.indicateur-libelle{margin:.25rem 0 0;font-weight:600;font-size:.9375rem}
+.definitions{display:grid;grid-template-columns:max-content 1fr;gap:.35rem 1rem;margin:1rem 0;font-size:.9375rem}
+.definitions dt{font-weight:600}.definitions dd{margin:0}
+@media (max-width:560px){.definitions{grid-template-columns:1fr}.definitions dd{margin-bottom:.5rem}}
+.tableau .nombre{text-align:right;font-variant-numeric:tabular-nums}
+.barre-outils{display:flex;flex-wrap:wrap;gap:.75rem;align-items:flex-end;margin:.5rem 0 1rem}
+@media (max-width:480px){.entete{flex-wrap:wrap}.entete-actions{min-width:0;gap:0}.entete-actions .lien{padding:.5rem .5rem}}
+#panneau-statistiques .tableau-defile+.tableau-defile{margin-top:.75rem}
+.encadre-reco{background:#fff;border-left:4px solid var(--or);border-radius:12px;padding:1rem 1.25rem;margin:1.5rem 0}.encadre-reco h2{margin-top:0;font-size:1.15rem}.encadre-reco ul{margin:.5rem 0 .75rem 1.25rem}.form-reco{background:#fff;border:2px solid var(--or);border-radius:16px;padding:1.25rem;margin:0 0 1.5rem;display:grid;gap:.5rem;max-width:44rem}.form-reco h3{margin:0}.form-reco fieldset{border:0;padding:0;margin:0}.form-reco input[type=text],.form-reco textarea{width:100%}
