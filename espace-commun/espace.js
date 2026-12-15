@@ -9,7 +9,7 @@
     supabaseUrl: "https://mmtujikjqhabucyxvajl.supabase.co",
     cleePublique: "sb_publishable_1XbDgyVGijudIU2RR4VP4A_WoJfAW5Y",
     bucket: "fiches-photos",
-    questionnaire: null /* lien du mini-questionnaire, à renseigner */
+    questionnaire: "https://tally.so/r/gbADXP" /* mini-questionnaire des testeurs (Tally gbADXP, publié le 15-12-2026) */
   };
   var CLE_SESSION = "afromap-espace-session";
 
