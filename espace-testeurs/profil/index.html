@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Mon profil — Version de test AfroMap</title>
+<link rel="icon" href="/assets/img/afromap-icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/espace-commun/espace.css?v=20261214r">
+</head>
+<body>
+<p class="bandeau">Version de test privée</p>
+<header class="entete">
+  <a href="../" class="logo"><img src="/afromap-logo-horizontal.svg" alt="AfroMap" width="150" height="40"></a>
+  <nav class="entete-actions" hidden>
+    <a class="lien" data-questionnaire hidden target="_blank" rel="noopener noreferrer">Donner mon avis</a>
+    <button type="button" class="lien" data-deconnexion>Se déconnecter</button>
+  </nav>
+</header>
+
+<main class="contenu">
+  <p><a href="../" class="retour">← Toutes les adresses</a></p>
+  <section id="vue-chargement"><p class="info">Chargement…</p></section>
+  <section id="vue-sans-acces" hidden>
+    <h1>Votre compte n'a pas encore accès</h1>
+    <p class="chapeau">Cette page est réservée aux testeuses et testeurs sélectionnés.</p>
+  </section>
+  <section id="vue-connexion" hidden>
+    <h1>Mon profil</h1>
+    <p>Votre session a pris fin. <a href="../">Reconnectez-vous</a> pour voir votre profil.</p>
+  </section>
+  <section id="vue-supprime" hidden>
+    <h1>Votre compte a été supprimé</h1>
+    <p class="chapeau">Votre profil, vos J'aime, vos favoris et votre inscription comme testeur ont été effacés. Merci d'avoir participé aux tests d'AfroMap.</p>
+    <p><a class="btn btn-ghost" href="https://afromap.fr/">Retour au site AfroMap</a></p>
+  </section>
+
+  <section id="vue-mon-profil" hidden>
+    <h1>Mon profil</h1>
+
+    <form id="form-mon-profil" class="formulaire carte-bloc" novalidate>
+      <h2>Mes informations</h2>
+      <label for="m-pseudo">Pseudo *<span class="aide">Visible uniquement par l'équipe d'AfroMap.</span></label>
+      <input id="m-pseudo" data-champ="pseudo" type="text" maxlength="30" autocomplete="nickname" required>
+      <label for="m-zone">Ville ou département de résidence *</label>
+      <select id="m-zone" data-champ="zone" required><option value="">Choisissez…</option></select>
+      <fieldset class="choix">
+        <legend>Genre (facultatif) — statistiques globales et anonymes seulement</legend>
+        <label class="case"><input type="radio" name="m-genre" value="femme"> Femme</label>
+        <label class="case"><input type="radio" name="m-genre" value="homme"> Homme</label>
+        <label class="case"><input type="radio" name="m-genre" value="non_precise"> Je préfère ne pas répondre</label>
+        <button type="button" id="btn-genre-effacer" class="lien">Ne plus renseigner mon genre</button>
+      </fieldset>
+      <button type="submit" class="btn">Enregistrer</button>
+      <p id="mon-profil-message" class="info" role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="carte-bloc" aria-labelledby="titre-favoris">
+      <h2 id="titre-favoris">Mes favoris</h2>
+      <p class="aide">Votre liste est privée : personne d'autre ne la voit.</p>
+      <p id="favoris-info" class="info" role="status" aria-live="polite"></p>
+      <ul id="favoris" class="cartes"></ul>
+    </section>
+
+    <form id="form-mot-de-passe" class="formulaire carte-bloc" novalidate>
+      <h2>Mot de passe</h2>
+      <p class="aide">Facultatif : pour vous connecter sans attendre de lien par e-mail. Au moins 10 caractères.</p>
+      <input type="text" autocomplete="username" hidden aria-hidden="true" tabindex="-1">
+      <label for="mp-1">Nouveau mot de passe</label>
+      <input id="mp-1" type="password" autocomplete="new-password" minlength="10" required>
+      <label for="mp-2">Confirmez le mot de passe</label>
+      <input id="mp-2" type="password" autocomplete="new-password" minlength="10" required>
+      <button type="submit" class="btn btn-ghost">Enregistrer le mot de passe</button>
+      <p id="mot-de-passe-message" class="info" role="status" aria-live="polite"></p>
+    </form>
+
+    <div class="notice carte-bloc">
+      <h2>Vos données</h2>
+      <p><strong>Responsable du traitement :</strong> Léonie NSEFOUMOU, entrepreneure individuelle exerçant sous le nom commercial AfroMap.</p>
+      <p><strong>Pourquoi :</strong> vous permettre de tester AfroMap avant son ouverture (compte, J'aime, favoris), recueillir vos retours et établir des statistiques globales et anonymes. Votre pseudo et votre profil ne sont jamais montrés aux autres testeurs ni aux commerçants.</p>
+      <p><strong>Combien de temps :</strong> jusqu'à trois mois après la fin des tests, sauf si vous supprimez votre compte avant.</p>
+      <p><strong>Vos droits :</strong> accès, rectification et effacement. Pour toute autre demande : <a href="mailto:contact@afromap.fr">contact@afromap.fr</a>. Vous pouvez aussi saisir la CNIL.</p>
+      <p><a href="https://afromap.fr/confidentialite/" target="_blank" rel="noopener noreferrer">Politique de confidentialité</a></p>
+    </div>
+
+    <form id="form-supprimer" class="formulaire carte-bloc zone-danger" novalidate>
+      <h2>Supprimer mon compte</h2>
+      <p>La suppression est définitive : votre compte, votre profil, vos J'aime, vos favoris et votre inscription comme testeur sont effacés. Votre ancienne préinscription est rendue anonyme. Cela ne touche à aucun autre service.</p>
+      <label for="conf-supprimer">Pour confirmer, saisissez SUPPRIMER</label>
+      <input id="conf-supprimer" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button type="submit" class="btn btn-alerte">Supprimer définitivement mon compte</button>
+      <p id="supprimer-message" class="info" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="pied">
+  <p>Version de test privée. Merci de ne pas partager vos accès ni de capture d'écran publique. · <a href="https://afromap.fr/confidentialite/" target="_blank" rel="noopener noreferrer">Confidentialité</a></p>
+</footer>
+<script src="/espace-commun/espace.js?v=20261214n"></script>
+<script src="/espace-testeurs/testeurs.js?v=20261214r"></script>
+</body>
+</html>

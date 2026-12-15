@@ -1,4 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /espace-commun/
+Disallow: /espace-testeurs/
+Disallow: /espace-fondateurs/
 
 Sitemap: https://afromap.fr/sitemap.xml

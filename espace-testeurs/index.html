@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Espace testeurs — Version de test AfroMap</title>
+<link rel="icon" href="/assets/img/afromap-icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/espace-commun/espace.css?v=20261214r">
+</head>
+<body>
+<p class="bandeau">Version de test privée</p>
+<header class="entete">
+  <a href="./" class="logo"><img src="/afromap-logo-horizontal.svg" alt="AfroMap" width="150" height="40"></a>
+  <nav class="entete-actions" hidden>
+    <a class="lien" data-questionnaire hidden target="_blank" rel="noopener noreferrer">Donner mon avis</a>
+    <a class="lien" href="profil/" data-profil hidden>Mon profil</a>
+    <button type="button" class="lien" data-deconnexion>Se déconnecter</button>
+  </nav>
+</header>
+
+<main class="contenu">
+  <section id="vue-chargement"><p class="info">Chargement…</p></section>
+
+  <section id="vue-sans-acces" hidden>
+    <h1>Votre compte n'a pas encore accès</h1>
+    <p class="chapeau">Votre adresse ne fait pas, ou plus, partie des testeuses et testeurs sélectionnés. Si vous pensez qu'il s'agit d'une erreur, répondez simplement à l'e-mail que nous vous avons envoyé.</p>
+  </section>
+  <section id="vue-bientot" hidden>
+    <h1>Merci de votre participation</h1>
+    <p class="note">Les tests commencent bientôt : nous vous écrirons dès que les adresses seront prêtes à être découvertes.</p>
+    <p><a class="btn btn-ghost" href="profil/">Voir mon profil</a></p>
+  </section>
+
+  <section id="vue-connexion" hidden>
+    <h1>Espace testeurs</h1>
+    <p>Cet espace est réservé aux testeuses et testeurs sélectionnés par AfroMap.</p>
+    <div class="onglets" role="tablist" aria-label="Mode de connexion">
+      <button type="button" role="tab" id="onglet-lien" aria-selected="true" aria-controls="form-connexion">Lien par e-mail</button>
+      <button type="button" role="tab" id="onglet-mdp" aria-selected="false" aria-controls="form-mdp">Mot de passe</button>
+    </div>
+    <form id="form-connexion" class="formulaire" novalidate role="tabpanel" aria-labelledby="onglet-lien">
+      <p class="info">Saisissez l'adresse e-mail à laquelle nous vous avons écrit : votre compte s'ouvre et vous recevez un lien de connexion. Vous pourrez ensuite choisir un mot de passe dans « Mon profil ».</p>
+      <label for="email">Adresse e-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <button type="submit" class="btn">Recevoir mon lien de connexion</button>
+      <p id="connexion-message" class="info" role="status" aria-live="polite"></p>
+    </form>
+    <form id="form-mdp" class="formulaire" novalidate role="tabpanel" aria-labelledby="onglet-mdp" hidden>
+      <label for="mdp-email">Adresse e-mail</label>
+      <input id="mdp-email" type="email" autocomplete="username" required>
+      <label for="mdp-mot">Mot de passe</label>
+      <input id="mdp-mot" type="password" autocomplete="current-password" required>
+      <button type="submit" class="btn">Me connecter</button>
+      <p id="mdp-message" class="info" role="status" aria-live="polite"></p>
+      <p class="aide">Mot de passe oublié ou pas encore choisi ? Utilisez « Lien par e-mail », puis choisissez un nouveau mot de passe dans « Mon profil ».</p>
+    </form>
+  </section>
+
+  <section id="vue-profil" hidden>
+    <h1>Bienvenue parmi les testeurs</h1>
+    <p class="chapeau">Avant de commencer, choisissez un pseudo. Il n'est visible que par l'équipe d'AfroMap.</p>
+    <form id="form-profil" class="formulaire carte-bloc" novalidate>
+      <label for="p-pseudo">Pseudo *<span class="aide">2 à 30 caractères : lettres, chiffres, espaces, points, tirets.</span></label>
+      <input id="p-pseudo" type="text" maxlength="30" autocomplete="nickname" required>
+      <label for="p-zone">Ville ou département de résidence *<span class="aide">Jamais votre adresse précise.</span></label>
+      <select id="p-zone" required><option value="">Choisissez…</option></select>
+      <fieldset class="choix">
+        <legend>Genre (facultatif) — utilisé uniquement pour des statistiques globales et anonymes</legend>
+        <label class="case"><input type="radio" name="p-genre" value="femme"> Femme</label>
+        <label class="case"><input type="radio" name="p-genre" value="homme"> Homme</label>
+        <label class="case"><input type="radio" name="p-genre" value="non_precise"> Je préfère ne pas répondre</label>
+      </fieldset>
+      <button type="submit" class="btn">Enregistrer mon profil</button>
+      <p id="profil-message" class="info" role="status" aria-live="polite"></p>
+    </form>
+    <div class="notice" id="notice-rgpd">
+      <h2>Vos données</h2>
+      <p><strong>Responsable du traitement :</strong> Léonie NSEFOUMOU, entrepreneure individuelle exerçant sous le nom commercial AfroMap.</p>
+      <p><strong>Pourquoi :</strong> vous permettre de tester AfroMap avant son ouverture (compte, J'aime, favoris), recueillir vos retours et établir des statistiques globales et anonymes. Votre pseudo et votre profil ne sont jamais montrés aux autres testeurs ni aux commerçants.</p>
+      <p><strong>Combien de temps :</strong> jusqu'à trois mois après la fin des tests, sauf si vous supprimez votre compte avant.</p>
+      <p><strong>Vos droits :</strong> accès, rectification et effacement. Vous pouvez modifier votre profil et supprimer votre compte vous-même dans « Mon profil ». Pour toute autre demande : <a href="mailto:contact@afromap.fr">contact@afromap.fr</a>. Vous pouvez aussi saisir la CNIL.</p>
+      <p><a href="https://afromap.fr/confidentialite/" target="_blank" rel="noopener noreferrer">Politique de confidentialité</a></p>
+    </div>
+  </section>
+
+  <section id="vue-guide" hidden>
+    <h1>Découvrez les adresses en avant-première</h1>
+    <p class="chapeau">Parcourez les fiches, faites des recherches, et dites-nous ce qui vous aide ou vous manque.</p>
+    <form id="form-recherche" class="recherche" role="search">
+      <div>
+        <label for="filtre-categorie">Catégorie</label>
+        <select id="filtre-categorie">
+          <option value="">Toutes</option>
+          <option value="restaurant">Restaurants</option>
+          <option value="evenement">Événements</option>
+          <option value="epicerie">Épiceries</option>
+          <option value="coiffure">Coiffure</option>
+          <option value="beaute">Beauté</option>
+          <option value="cosmetiques">Cosmétiques</option>
+        </select>
+      </div>
+      <div>
+        <label for="filtre-lieu">Ville ou code postal</label>
+        <input id="filtre-lieu" type="search" placeholder="Ex. 75018 ou Montreuil" autocomplete="off">
+      </div>
+      <button type="submit" class="btn">Rechercher</button>
+    </form>
+    <section id="bloc-agenda" hidden aria-labelledby="titre-agenda">
+      <h2 id="titre-agenda">Événements à venir</h2>
+      <ul id="agenda" class="cartes"></ul>
+      <h2>Les adresses</h2>
+    </section>
+    <p class="autour"><button type="button" id="btn-autour" class="btn btn-ghost btn-petit">📍 Autour de moi</button>
+      <span class="aide">Votre position sert seulement à trier les adresses sur votre appareil. Elle n'est jamais enregistrée.</span></p>
+    <p id="liste-info" class="info" role="status" aria-live="polite"></p>
+    <ul id="liste" class="cartes"></ul>
+  </section>
+</main>
+
+<footer class="pied">
+  <p>Version de test privée. Merci de ne pas partager vos accès ni de capture d'écran publique. · <a href="https://afromap.fr/confidentialite/" target="_blank" rel="noopener noreferrer">Confidentialité</a></p>
+</footer>
+<script src="/espace-commun/espace.js?v=20261214n"></script>
+<script src="/espace-testeurs/testeurs.js?v=20261214r"></script>
+</body>
+</html>

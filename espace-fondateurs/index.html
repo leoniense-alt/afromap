@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Espace fondateurs — AfroMap</title>
+<link rel="icon" href="/assets/img/afromap-icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../espace-commun/espace.css?v=20261214r">
+</head>
+<body>
+<p class="bandeau">Espace privé des fondateurs AfroMap — version de test</p>
+<header class="entete">
+  <a href="./" class="logo"><img src="/afromap-logo-horizontal.svg" alt="AfroMap" width="150" height="40"></a>
+  <nav class="entete-actions" hidden>
+    <a class="lien" href="../espace-testeurs/" data-lien-testeurs hidden>Découvrir les adresses</a>
+    <a class="lien" href="evenements/" data-lien-evenements hidden>Mes événements</a>
+    <a class="lien" href="statistiques/" data-lien-stats hidden>Mes statistiques</a>
+    <a class="lien" href="../espace-admin/" data-lien-admin hidden>Administration</a>
+    <button type="button" class="lien" data-deconnexion>Se déconnecter</button>
+  </nav>
+</header>
+
+<main class="contenu">
+  <section id="vue-chargement"><p class="info">Chargement…</p></section>
+
+  <section id="vue-connexion" hidden>
+    <h1>Espace fondateurs</h1>
+    <p class="chapeau">Cet espace est réservé aux commerçants fondateurs et aux testeurs sélectionnés par AfroMap. Saisissez l'adresse e-mail à laquelle nous vous avons écrit : votre compte s'ouvre et vous recevez un lien de connexion.</p>
+    <p id="connexion-retour" class="alerte" hidden>Ce lien de connexion n'est plus valable. Demandez-en un nouveau ci-dessous.</p>
+    <form id="form-connexion" class="formulaire" novalidate>
+      <label for="email">Adresse e-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <button type="submit" class="btn">Recevoir mon lien de connexion</button>
+      <p id="connexion-message" class="info" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <section id="vue-sans-acces" hidden>
+    <h1>Votre compte n'est pas encore ouvert</h1>
+    <p class="chapeau">Votre adresse ne fait pas, ou plus, partie des fondateurs sélectionnés. Si vous pensez qu'il s'agit d'une erreur, répondez simplement à l'e-mail que nous vous avons envoyé.</p>
+  </section>
+
+  <section id="vue-testeur" hidden>
+    <h1 id="testeur-titre">Bienvenue</h1>
+    <p class="chapeau">Merci de faire partie des premiers testeurs d'AfroMap.</p>
+    <p id="testeur-bientot" class="note">Les tests commencent bientôt : nous vous écrirons dès que les adresses seront prêtes à être découvertes.</p>
+    <p id="testeur-ouvert" hidden><a class="btn" href="../espace-testeurs/">Découvrir les adresses</a></p>
+  </section>
+
+  <section id="vue-fiche" hidden>
+    <h1 id="fiche-titre">Ma fiche</h1>
+    <p class="chapeau">Présentez <span class="lib-commerce" data-mot="votre">votre commerce</span><span class="lib-orga">votre activité d'organisateur d'événements</span>. Votre fiche est relue par AfroMap avant d'être visible par d'autres personnes. Le statut « référencé » ou la recommandation éditoriale Sélection AfroMap sont décidés par AfroMap seule, de façon indépendante.</p>
+    <p>État de votre fiche : <span id="fiche-etat" class="etat"></span></p>
+    <div id="fiche-explication" class="note" hidden></div>
+    <div id="fiche-commentaire" class="alerte" hidden></div>
+    <p id="lien-evenements" class="note" hidden>Vos événements se gèrent à part, sur la page « Mes événements ». Cette fiche présente votre structure d'organisateur. <a class="btn btn-petit" href="evenements/">Mes événements</a></p>
+
+    <form id="form-fiche" novalidate>
+      <div class="carte-bloc">
+        <h2><span class="lib-commerce" data-mot="Votre">Votre commerce</span><span class="lib-orga">Votre activité d'organisateur</span></h2>
+        <div class="grille">
+          <div class="champ"><label for="f-nom"><span class="lib-commerce" data-mot="nom">Nom du commerce *</span><span class="lib-orga">Nom de l'organisateur *</span></label><input id="f-nom" maxlength="120" required></div>
+          <div class="champ"><label for="f-categorie">Catégorie *</label>
+            <select id="f-categorie" required>
+              <option value="">Choisir…</option>
+              <option value="restaurant">Restaurant</option>
+              <option value="evenement">Événement</option>
+              <option value="epicerie">Épicerie</option>
+              <option value="coiffure">Coiffure</option>
+              <option value="beaute">Beauté</option>
+              <option value="cosmetiques">Cosmétiques</option>
+            </select></div>
+          <fieldset class="choix champ-large seul-orga" id="types-evenements"><legend>Types d'événements que vous organisez *<span class="aide" id="types-aide">Offre gratuite : 1 type. Événement Pro : 3 types.</span></legend></fieldset>
+          <div class="champ seul-orga" id="champ-type-precision" hidden><label for="f-type_precision">Précisez « Autres » *</label><input id="f-type_precision" maxlength="80"></div>
+          <div class="champ champ-large"><label for="f-sous_titre"><span class="lib-commerce" data-mot="phrase">Votre commerce en une phrase *</span><span class="lib-orga">Votre événement en une phrase *</span><span class="aide">160 caractères au plus. Exemple : <span class="lib-commerce" data-mot="exemple">« Cuisine ivoirienne familiale, plats mijotés ».</span><span class="lib-orga">« Marché mensuel de créateurs afro-caribéens à Paris ».</span></span></label><input id="f-sous_titre" maxlength="160" required></div>
+          <div class="champ champ-large"><label for="f-description">Présentation *<span class="aide">2 000 caractères au plus.</span></label><textarea id="f-description" maxlength="2000" required></textarea></div>
+          <div class="champ champ-large seul-commerce"><label for="f-specialites"><span id="lib-specialites">Spécialités</span><span class="aide"><span id="aide-specialites"></span> Séparées par des virgules, 15 au plus.</span></label><input id="f-specialites" maxlength="900"></div>
+        </div>
+        <div id="bloc-restaurant" class="grille" hidden>
+          <div class="champ"><label for="f-cuisine">Cuisine</label>
+            <select id="f-cuisine"><option value="">Choisir…</option><option value="africaine">Africaine</option><option value="antillaise">Antillaise</option><option value="caribeenne">Caribéenne</option></select></div>
+          <div class="champ"><label for="f-origine">Pays ou région<span class="aide">Exemple : Sénégal, Guadeloupe. 80 caractères au plus.</span></label><input id="f-origine" maxlength="80"></div>
+        </div>
+        <div class="grille seul-commerce">
+          <div class="champ"><label for="f-gamme_prix">Gamme de prix</label>
+            <select id="f-gamme_prix"><option value="">Choisir…</option><option value="€">€ — petits prix</option><option value="€€">€€ — prix moyens</option><option value="€€€">€€€ — prix élevés</option></select></div>
+          <fieldset class="choix champ-large" id="fs-services"><legend>Services</legend></fieldset>
+        </div>
+        <div class="grille">
+          <div class="champ champ-large"><label for="f-histoire">Notre histoire<span class="aide">Facultatif. Racontez la naissance de <span class="lib-commerce" data-mot="votre">votre commerce</span><span class="lib-orga">votre activité</span>, 2 000 caractères au plus. Ce texte est le vôtre : il ne constitue pas une recommandation d'AfroMap.</span></label><textarea id="f-histoire" maxlength="2000"></textarea></div>
+        </div>
+      </div>
+
+      <div class="carte-bloc">
+        <h2><span class="lib-commerce">Où vous trouver</span><span class="lib-orga">Où vous êtes basé</span></h2>
+        <div class="grille">
+          <div class="champ champ-large"><label for="f-adresse">Adresse<span class="aide"><span class="lib-commerce" data-mot="adresse">Elle sert aussi à placer votre commerce sur la carte : seule l'adresse du commerce est envoyée</span><span class="lib-orga">Facultatif. Adresse professionnelle de l'organisateur (le lieu de chaque événement se renseigne dans « Mes événements ») ; seule cette adresse est envoyée</span> à la Base Adresse Nationale (service public).</span></label><input id="f-adresse" maxlength="200" autocomplete="street-address"></div>
+          <div class="champ"><label for="f-code_postal">Code postal *</label><input id="f-code_postal" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" required></div>
+          <div class="champ"><label for="f-ville">Ville *</label><input id="f-ville" maxlength="80" required></div>
+          <div class="champ champ-large seul-commerce"><label for="f-horaires">Horaires<span class="aide">Exemple : « Du mardi au samedi, 12 h – 15 h et 19 h – 23 h ».</span></label><textarea id="f-horaires" maxlength="500" style="min-height:4.5rem"></textarea></div>
+          <p id="position-etat" class="aide champ-large" role="status" aria-live="polite"></p>
+          <fieldset class="choix champ-large seul-commerce"><legend>Accessibilité</legend>
+            <label class="case"><input type="checkbox" name="f-accessibilite" value="acces_fauteuil"> Accès en fauteuil roulant</label>
+            <label class="case"><input type="checkbox" name="f-accessibilite" value="toilettes_adaptees"> Toilettes adaptées</label>
+          </fieldset>
+        </div>
+        <div id="bloc-evenement" class="grille" hidden>
+          <div class="champ"><label for="f-evenement_nom">Nom de l'événement</label><input id="f-evenement_nom" maxlength="120"></div>
+          <div class="champ"><label for="f-evenement_date">Date</label><input id="f-evenement_date" type="date"></div>
+          <div class="champ"><label for="f-evenement_lieu">Lieu</label><input id="f-evenement_lieu" maxlength="120"></div>
+        </div>
+      </div>
+
+      <div class="carte-bloc">
+        <h2><span class="lib-commerce" data-mot="contact">Contact et réservation</span><span class="lib-orga">Contact</span></h2>
+        <div class="grille">
+          <div class="champ"><label for="f-telephone"><span class="lib-commerce" data-mot="tel">Téléphone du commerce</span><span class="lib-orga">Téléphone de l'organisateur</span></label><input id="f-telephone" type="tel" autocomplete="tel" maxlength="25" placeholder="01 23 45 67 89"></div>
+          <div class="champ"><label for="f-whatsapp">WhatsApp<span class="aide">Facultatif.</span></label><input id="f-whatsapp" type="tel" maxlength="25" placeholder="06 12 34 56 78"></div>
+          <div class="champ seul-commerce champ-resa"><label for="f-reservation_type" id="lib-reservation_type">Comment réserver ?</label>
+            <select id="f-reservation_type"></select></div>
+          <div class="champ seul-commerce champ-resa"><label for="f-reservation"><span id="lib-reservation">Lien de réservation</span><span class="aide" id="aide-reservation">Si vous réservez sur votre site ou sur une plateforme.</span></label><input id="f-reservation" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="https://"></div>
+        </div>
+      </div>
+
+      <div class="carte-bloc">
+        <h2>Liens</h2>
+        <div class="grille">
+          <div class="champ"><label for="f-site_web">Site web<span class="aide">Exemple : <span class="lib-commerce" data-mot="site">monrestaurant.fr</span><span class="lib-orga">mesevenements.fr</span></span></label><input id="f-site_web" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="https://"></div>
+          <div class="champ seul-commerce"><label for="f-carte"><span id="lib-carte">Carte ou menu</span><span class="aide" id="aide-carte">Lien vers votre carte (page ou PDF en ligne).</span></label><input id="f-carte" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="https://"></div>
+          <div class="champ"><label for="f-instagram">Instagram<span class="aide">Votre nom de compte (<span class="lib-commerce" data-mot="insta">@moncommerce</span><span class="lib-orga">@mesevenements</span>) ou le lien de votre page.</span></label><input id="f-instagram" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="@moncommerce"></div>
+          <div class="champ"><label for="f-reseau-facebook">Facebook<span class="aide">Lien de votre page.</span></label><input id="f-reseau-facebook" data-reseau="facebook" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="https://www.facebook.com/…"></div>
+          <div class="champ"><label for="f-reseau-tiktok">TikTok<span class="aide">Lien de votre compte.</span></label><input id="f-reseau-tiktok" data-reseau="tiktok" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="https://www.tiktok.com/@…"></div>
+          <div class="champ"><label for="f-reseau-youtube">YouTube<span class="aide">Lien de votre chaîne.</span></label><input id="f-reseau-youtube" data-reseau="youtube" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="https://www.youtube.com/@…"></div>
+        </div>
+      </div>
+
+      <div class="carte-bloc">
+        <h2>Photos</h2>
+        <p class="info">JPEG, PNG ou WebP, 2 Mo au plus par photo. Utilisez uniquement des photos dont vous détenez les droits.</p>
+        <h3>Photo principale *</h3>
+        <div id="photo-principale" class="photos-liste"></div>
+        <button type="button" class="btn btn-ghost btn-petit" data-choisir="f-photo-principale">Choisir la photo principale</button>
+        <input id="f-photo-principale" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <h3 style="margin-top:1.25rem" id="titre-autres-photos">Autres photos (4 au plus)</h3>
+        <div id="photos" class="photos-liste"></div>
+        <button type="button" class="btn btn-ghost btn-petit" data-choisir="f-photos" id="btn-ajouter-photo">Ajouter une photo</button>
+        <input id="f-photos" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+        <p id="photo-message" class="info" role="status" aria-live="polite"></p>
+      </div>
+
+      <div class="carte-bloc">
+        <h2>Autorisations</h2>
+        <label class="case"><input type="checkbox" id="f-autorisation-photos"> <span>J'autorise AfroMap à afficher ces photos et ces informations sur ma fiche. Je certifie détenir les droits sur les photos envoyées. *</span></label>
+        <label class="case"><input type="checkbox" id="f-autorisation-testeurs"> <span>J'accepte que ma fiche validée soit présentée aux testeurs d'AfroMap avant l'ouverture au public.</span></label>
+        <label class="case"><input type="checkbox" id="f-autorisation-coordonnees"> <span>J'accepte que le téléphone et le WhatsApp indiqués soient affichés sur ma fiche. Sans cet accord, ils ne sont pas montrés<span class="lib-commerce" data-mot="accord"> et la réservation par téléphone n'apparaît pas</span>.</span></label>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="btn-enregistrer">Enregistrer le brouillon</button>
+        <button type="button" class="btn" id="btn-soumettre">Envoyer pour relecture</button>
+      </div>
+      <p id="fiche-message" class="info" role="status" aria-live="polite"></p>
+    </form>
+
+    <section class="carte-bloc" id="bloc-offre" aria-labelledby="titre-offre">
+      <h2 id="titre-offre">Mon statut</h2>
+      <p>Statut éditorial : <span id="statut-editorial" class="etat"></span></p>
+      <p id="statut-explication" class="aide"></p>
+      <p class="aide">Le statut est décidé par AfroMap seule, de façon indépendante. Aucun paiement ni abonnement ne permet d'obtenir la recommandation éditoriale Sélection AfroMap.</p>
+      <div id="offre-organisateur" hidden>
+        <p class="aide">Votre offre et ce qu'elle comprend sont indiqués sur la page « <a href="evenements/">Mes événements</a> ».</p>
+      </div>
+      <div id="offre-commerce"></div>
+    </section>
+  </section>
+</main>
+
+<footer class="pied">
+  <p>Espace privé. Merci de ne pas partager votre lien de connexion.</p>
+</footer>
+<script src="../espace-commun/espace.js?v=20261214n"></script>
+<script src="fondateurs.js?v=20261214n"></script>
+</body>
+</html>

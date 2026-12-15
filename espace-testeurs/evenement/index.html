@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Événement — Version de test AfroMap</title>
+<link rel="icon" href="/assets/img/afromap-icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/espace-commun/espace.css?v=20261214r">
+</head>
+<body>
+<p class="bandeau">Version de test privée</p>
+<header class="entete">
+  <a href="../" class="logo"><img src="/afromap-logo-horizontal.svg" alt="AfroMap" width="150" height="40"></a>
+  <nav class="entete-actions" hidden>
+    <a class="lien" data-questionnaire hidden target="_blank" rel="noopener noreferrer">Donner mon avis</a>
+    <a class="lien" href="../profil/" data-profil hidden>Mon profil</a>
+    <button type="button" class="lien" data-deconnexion>Se déconnecter</button>
+  </nav>
+</header>
+
+<main class="contenu">
+  <p><a href="../" class="retour">← Toutes les adresses</a></p>
+  <section id="vue-chargement"><p class="info">Chargement…</p></section>
+  <section id="vue-sans-acces" hidden>
+    <h1>Votre compte n'a pas encore accès</h1>
+    <p class="chapeau">Votre adresse ne fait pas, ou plus, partie des testeuses et testeurs sélectionnés. Si vous pensez qu'il s'agit d'une erreur, répondez simplement à l'e-mail que nous vous avons envoyé.</p>
+  </section>
+  <section id="vue-bientot" hidden>
+    <h1>Merci de votre participation</h1>
+    <p class="note">Les tests commencent bientôt : nous vous écrirons dès que les adresses seront prêtes à être découvertes.</p>
+  </section>
+  <section id="vue-connexion" hidden>
+    <h1>Espace testeurs</h1>
+    <p>Votre session a pris fin. <a href="../">Reconnectez-vous</a> pour voir cet événement.</p>
+  </section>
+  <section id="vue-evenement" hidden>
+    <article id="evenement" class="fiche" aria-live="polite"></article>
+  </section>
+</main>
+
+<footer class="pied">
+  <p>Version de test privée. Merci de ne pas partager vos accès ni de capture d'écran publique.</p>
+</footer>
+<script src="/espace-commun/espace.js?v=20261214n"></script>
+<script src="/espace-testeurs/testeurs.js?v=20261214r"></script>
+</body>
+</html>

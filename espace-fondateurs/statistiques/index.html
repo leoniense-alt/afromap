@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Mes statistiques — AfroMap</title>
+<link rel="icon" href="/assets/img/afromap-icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../espace-commun/espace.css?v=20261214r">
+</head>
+<body>
+<p class="bandeau">Espace privé des fondateurs AfroMap — version de test</p>
+<header class="entete">
+  <a href="../" class="logo"><img src="/afromap-logo-horizontal.svg" alt="AfroMap" width="150" height="40"></a>
+  <nav class="entete-actions" hidden>
+    <a class="lien" href="../">Ma fiche</a>
+    <a class="lien" href="../evenements/" data-lien-evenements hidden>Mes événements</a>
+    <button type="button" class="lien" data-deconnexion>Se déconnecter</button>
+  </nav>
+</header>
+
+<main class="contenu">
+  <section id="vue-chargement"><p class="info">Chargement…</p></section>
+
+  <section id="vue-connexion" hidden>
+    <h1>Mes statistiques</h1>
+    <p class="chapeau">Connectez-vous depuis votre espace fondateurs.</p>
+    <p><a class="btn" href="../">Aller à l'espace fondateurs</a></p>
+  </section>
+
+  <section id="vue-sans-acces" hidden>
+    <h1>Mes statistiques</h1>
+    <p class="chapeau">Cette page est réservée aux commerçants et organisateurs fondateurs.</p>
+    <p><a class="btn btn-ghost" href="../">Retour à l'espace fondateurs</a></p>
+  </section>
+
+  <section id="vue-stats" hidden>
+    <h1>Mes statistiques</h1>
+    <p class="chapeau">Combien de fois votre fiche<span data-orga hidden> et vos événements</span> ont été consultés, et combien de fois les testeurs ont cliqué pour vous contacter ou trouver l'itinéraire.</p>
+    <p class="note" id="stats-mention"></p>
+
+    <div class="carte-bloc">
+      <div class="grille">
+        <div class="champ"><label for="stats-periode">Période</label>
+          <select id="stats-periode">
+            <option value="7">7 derniers jours</option>
+            <option value="30" selected>30 derniers jours</option>
+            <option value="90">90 derniers jours</option>
+          </select></div>
+      </div>
+      <p class="aide" id="stats-dates" role="status" aria-live="polite"></p>
+      <div class="indicateurs" id="stats-totaux"></div>
+      <dl class="definitions">
+        <dt>Consultations</dt><dd>Nombre d'ouvertures de votre fiche<span data-orga hidden> ou de la page d'un de vos événements</span> par des testeurs.</dd>
+        <dt>Clics vers vos contacts</dt><dd>Clics sur votre téléphone, WhatsApp, site, réseaux sociaux<span data-commerce>, lien de réservation ou carte</span><span data-orga hidden> ou billetterie</span>.</dd>
+        <dt>Clics vers l'itinéraire</dt><dd>Clics sur « Itinéraire » pour vous trouver sur une carte.</dd>
+      </dl>
+      <p class="aide">Ces chiffres ne mesurent ni des visites, ni des ventes, ni des réservations. Les J'aime ne sont pas comptés ici. Vos propres consultations ne sont pas comptées.</p>
+    </div>
+
+    <section class="carte-bloc" id="bloc-par-evenement" hidden aria-labelledby="titre-par-evenement">
+      <h2 id="titre-par-evenement">Par événement</h2>
+      <div id="stats-evenements"></div>
+    </section>
+
+    <section class="carte-bloc" aria-labelledby="titre-par-jour">
+      <h2 id="titre-par-jour">Jour par jour</h2>
+      <div id="stats-jours"></div>
+    </section>
+    <p id="stats-message" class="info" role="status" aria-live="polite"></p>
+  </section>
+</main>
+
+<footer class="pied">
+  <p>Espace privé. Merci de ne pas partager votre lien de connexion.</p>
+</footer>
+<script src="../../espace-commun/espace.js?v=20261214n"></script>
+<script src="statistiques.js?v=20261214n"></script>
+</body>
+</html>

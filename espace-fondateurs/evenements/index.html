@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<title>Mes événements — AfroMap</title>
+<link rel="icon" href="/assets/img/afromap-icone.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../espace-commun/espace.css?v=20261214r">
+</head>
+<body>
+<p class="bandeau">Espace privé des fondateurs AfroMap — version de test</p>
+<header class="entete">
+  <a href="../" class="logo"><img src="/afromap-logo-horizontal.svg" alt="AfroMap" width="150" height="40"></a>
+  <nav class="entete-actions" hidden>
+    <a class="lien" href="../">Ma fiche</a>
+    <a class="lien" href="../statistiques/">Mes statistiques</a>
+    <button type="button" class="lien" data-deconnexion>Se déconnecter</button>
+  </nav>
+</header>
+
+<main class="contenu">
+  <section id="vue-chargement"><p class="info">Chargement…</p></section>
+
+  <section id="vue-connexion" hidden>
+    <h1>Mes événements</h1>
+    <p class="chapeau">Connectez-vous depuis votre espace fondateurs.</p>
+    <p><a class="btn" href="../">Aller à l'espace fondateurs</a></p>
+  </section>
+
+  <section id="vue-sans-acces" hidden>
+    <h1>Mes événements</h1>
+    <p class="chapeau">Cette page est réservée aux organisateurs d'événements. Votre fiche est enregistrée dans une autre catégorie.</p>
+    <p><a class="btn btn-ghost" href="../">Retour à ma fiche</a></p>
+  </section>
+
+  <section id="vue-evenements" hidden>
+    <h1>Mes événements</h1>
+    <p class="chapeau">Chaque événement est relu par AfroMap avant d'être présenté. La recommandation éditoriale Sélection AfroMap est décidée par AfroMap seule, de façon indépendante, et ne dépend d'aucune offre.</p>
+
+    <section class="carte-bloc" aria-labelledby="titre-offre">
+      <h2 id="titre-offre">Mon offre</h2>
+      <p><strong id="offre-nom"></strong></p>
+      <ul id="offre-detail" class="liste-simple"></ul>
+      <p class="aide"><strong>Événement Pro : 19,99 € par mois · TVA non applicable.</strong> Version de test : aucune souscription n'est possible ici.</p>
+    </section>
+
+    <div class="actions"><button type="button" class="btn" id="btn-nouveau">Ajouter un événement</button></div>
+    <p id="liste-message" class="info" role="status" aria-live="polite"></p>
+    <div id="liste-evenements"></div>
+
+    <form id="form-evenement" class="carte-bloc" novalidate hidden>
+      <h2 id="form-titre">Nouvel événement</h2>
+      <p id="ev-etat-ligne" hidden>État : <span id="ev-etat" class="etat"></span></p>
+      <div id="ev-commentaire" class="alerte" hidden></div>
+      <div class="grille">
+        <div class="champ champ-large"><label for="e-titre">Nom de l'événement *</label><input id="e-titre" maxlength="120" required></div>
+        <div class="champ"><label for="e-type_principal">Type *</label><select id="e-type_principal" required><option value="">Choisir…</option></select></div>
+        <div class="champ" id="champ-precision" hidden><label for="e-type_precision">Précisez le type *</label><input id="e-type_precision" maxlength="80"></div>
+        <div class="champ"><label for="e-debut">Début *<span class="aide">Date et heure, heure de Paris.</span></label><input id="e-debut" type="datetime-local" required></div>
+        <div class="champ"><label for="e-fin">Fin<span class="aide">Facultatif.</span></label><input id="e-fin" type="datetime-local"></div>
+        <div class="champ"><label for="e-lieu">Lieu<span class="aide">Nom de la salle ou du lieu.</span></label><input id="e-lieu" maxlength="120"></div>
+        <div class="champ champ-large"><label for="e-adresse">Adresse<span class="aide">Elle sert aussi à placer l'événement sur la carte : seule cette adresse est envoyée à la Base Adresse Nationale (service public).</span></label><input id="e-adresse" maxlength="200"></div>
+        <div class="champ"><label for="e-code_postal">Code postal *</label><input id="e-code_postal" inputmode="numeric" maxlength="5" pattern="[0-9]{5}" required></div>
+        <div class="champ"><label for="e-ville">Ville *</label><input id="e-ville" maxlength="80" required></div>
+        <p id="ev-position" class="aide champ-large" role="status" aria-live="polite"></p>
+      </div>
+
+      <h3>Page détaillée</h3>
+      <label class="case"><input type="checkbox" id="e-detaille"> <span>Présenter cet événement avec une page détaillée (description, horaires, prix, billetterie, visuel).</span></label>
+      <p id="detail-aide" class="aide"></p>
+      <div id="bloc-detail" class="grille" hidden>
+        <div class="champ champ-large"><label for="e-description">Description *<span class="aide">2 000 caractères au plus.</span></label><textarea id="e-description" maxlength="2000"></textarea></div>
+        <fieldset class="choix champ-large"><legend>Entrée</legend>
+          <label class="case"><input type="radio" name="e-gratuit" value="oui"> Gratuite</label>
+          <label class="case"><input type="radio" name="e-gratuit" value="non"> Payante</label>
+        </fieldset>
+        <div class="champ" id="champ-prix"><label for="e-prix_entree">Prix d'entrée<span class="aide">Exemple : « 15 € sur place, 12 € en prévente ».</span></label><input id="e-prix_entree" maxlength="80"></div>
+        <div class="champ"><label for="e-billetterie">Lien de billetterie</label><input id="e-billetterie" type="text" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="https://"></div>
+        <div class="champ"><label for="e-contact_email">E-mail de contact</label><input id="e-contact_email" type="email" maxlength="200"></div>
+        <div class="champ"><label for="e-contact_telephone">Téléphone de contact</label><input id="e-contact_telephone" type="tel" maxlength="25"></div>
+        <div class="champ champ-large">
+          <span class="etiquette">Visuel de l'événement</span>
+          <div id="ev-visuel" class="photos-liste"></div>
+          <button type="button" class="btn btn-ghost btn-petit" id="btn-visuel">Choisir un visuel</button>
+          <input id="e-visuel-fichier" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <p class="aide">JPEG, PNG ou WebP, 2 Mo au plus. Uniquement une image dont vous détenez les droits.</p>
+        </div>
+      </div>
+
+      <h3>Autorisations</h3>
+      <label class="case"><input type="checkbox" id="e-autorisation-testeurs"> <span>J'accepte que cet événement, une fois validé, soit présenté aux testeurs d'AfroMap avant l'ouverture au public.</span></label>
+      <label class="case" id="case-photos"><input type="checkbox" id="e-autorisation-photos"> <span>J'autorise AfroMap à afficher ce visuel. Je certifie détenir les droits sur l'image envoyée.</span></label>
+      <label class="case" id="case-contacts"><input type="checkbox" id="e-autorisation-contacts"> <span>J'accepte que l'e-mail et le téléphone de contact soient affichés. Sans cet accord, ils ne sont pas montrés.</span></label>
+
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="btn-ev-enregistrer">Enregistrer le brouillon</button>
+        <button type="button" class="btn" id="btn-ev-soumettre">Envoyer pour relecture</button>
+        <button type="button" class="lien" id="btn-ev-fermer">Fermer</button>
+      </div>
+      <p id="ev-message" class="info" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="pied">
+  <p>Espace privé. Merci de ne pas partager votre lien de connexion.</p>
+</footer>
+<script src="../../espace-commun/espace.js?v=20261214n"></script>
+<script src="evenements.js?v=20261214i"></script>
+</body>
+</html>
